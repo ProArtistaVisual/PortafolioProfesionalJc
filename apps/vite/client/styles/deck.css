@@ -1,0 +1,191 @@
+/* Deck motion + furniture. Values come from tokens.ts via CSS variables. */
+
+.deck-shell {
+  font-family: var(--font-body), "Archivo", sans-serif;
+}
+
+.deck-frame {
+  position: relative;
+  width: min(100vw, 177.7778vh);
+  height: min(100vh, 56.25vw);
+  container-type: size;
+  overflow: hidden;
+}
+.deck-frame:focus-visible {
+  outline: none;
+}
+
+.deck-display {
+  font-family: var(--font-display), "Archivo", sans-serif;
+  font-weight: 900;
+  font-stretch: 82%;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.85;
+}
+
+.deck-shell :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- clip masks ---------- */
+.deck-mask {
+  display: block;
+  clip-path: inset(-0.3em -0.6em -0.06em -0.6em);
+}
+.deck-mask-inline {
+  display: inline-block;
+  clip-path: inset(-0.3em -0.15em -0.06em -0.15em);
+}
+.deck-mask-x {
+  display: inline-block;
+  clip-path: inset(-0.3em -0.2em -0.1em 0);
+}
+
+/* ---------- entrances ---------- */
+.deck-rise {
+  display: inline-block;
+  animation: deck-rise var(--dur, 260ms) var(--ease-out) var(--delay, 0ms) both;
+}
+@keyframes deck-rise {
+  from { transform: translate3d(0, 118%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.deck-wipe-x {
+  display: inline-block;
+  animation: deck-wipe-x 320ms var(--ease-out) var(--delay, 0ms) both;
+}
+@keyframes deck-wipe-x {
+  from { transform: translate3d(-101%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* ---------- statement words ---------- */
+.deck-word {
+  display: inline-block;
+  transition: transform 300ms var(--ease-out), color 300ms var(--ease-out);
+}
+.deck-word:hover {
+  transform: translate3d(6px, 0, 0);
+  color: var(--slide-accent);
+  transition: transform var(--dur-element) var(--ease-spring), color var(--dur-cursor) linear;
+}
+
+/* ---------- route wipe ---------- */
+.deck-wipe-from-right { animation: deck-from-right var(--dur-route) var(--ease-in-out) both; }
+.deck-wipe-from-left { animation: deck-from-left var(--dur-route) var(--ease-in-out) both; }
+@keyframes deck-from-right {
+  from { transform: translate3d(100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes deck-from-left {
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* ---------- cover photograph ---------- */
+.deck-photo { animation: deck-photo-settle var(--dur-photo) var(--ease-out) both; }
+@keyframes deck-photo-settle {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+.deck-drift { animation: deck-drift 14s ease-in-out infinite alternate; }
+@keyframes deck-drift {
+  from { transform: scale(1.008) translate3d(0, 0, 0); }
+  to { transform: scale(1.008) translate3d(-0.4%, -0.4%, 0); }
+}
+
+/* ---------- mark ---------- */
+.deck-mark-spin {
+  transform-origin: 50% 50%;
+  animation: deck-spin 20s linear infinite;
+}
+@keyframes deck-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- role filter body swap ---------- */
+.deck-role-out { animation: deck-out-left 150ms var(--ease-in-out) forwards; }
+.deck-role-in { animation: deck-in-right 150ms var(--ease-out) both; }
+@keyframes deck-out-left {
+  to { transform: translate3d(-105%, 0, 0); }
+}
+@keyframes deck-in-right {
+  from { transform: translate3d(105%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.deck-caret { animation: deck-blink 900ms steps(1) infinite; }
+@keyframes deck-blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- cursor ---------- */
+.deck-custom-cursor,
+.deck-custom-cursor * {
+  cursor: none !important;
+}
+.deck-cursor-dot {
+  transform: scale(0.2222);
+  transition: transform var(--dur-cursor) var(--ease-spring), opacity var(--dur-cursor) linear;
+}
+.deck-cursor-dot[data-mode="link"],
+.deck-cursor-dot[data-mode="drag"] { transform: scale(0.6667); }
+.deck-cursor-dot[data-mode="image"] { transform: scale(1); }
+.deck-cursor-dot[data-mode="text"] { transform: scale(0); opacity: 0; }
+.deck-cursor-label { opacity: 0; transition: opacity var(--dur-cursor) linear; }
+.deck-cursor-dot[data-mode="image"] .deck-cursor-open,
+.deck-cursor-dot[data-mode="drag"] .deck-cursor-drag { opacity: 1; }
+.deck-cursor-bar { opacity: 0; transition: opacity var(--dur-cursor) linear; }
+.deck-cursor-bar[data-mode="text"] { opacity: 1; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .deck-rise,
+  .deck-wipe-x,
+  .deck-photo,
+  .deck-drift,
+  .deck-role-in,
+  .deck-role-out,
+  .deck-caret,
+  .deck-wipe-from-left,
+  .deck-wipe-from-right {
+    animation: none !important;
+  }
+  .deck-word,
+  .deck-word:hover {
+    transition: none;
+  }
+}
+
+/* ---------- print: one slide per sheet, no motion ---------- */
+@media print {
+  @page {
+    size: 16in 9in;
+    margin: 0;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .deck-cursor,
+  .deck-follow,
+  .deck-wipe-overlay {
+    display: none !important;
+  }
+  .deck-shell {
+    height: auto !important;
+    background: none !important;
+  }
+  .deck-frame {
+    width: 100vw !important;
+    height: 100vh !important;
+    break-after: page;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

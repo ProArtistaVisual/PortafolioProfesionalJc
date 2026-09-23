@@ -1,0 +1,101 @@
+import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent } from "react";
+import { Link } from "react-router-dom";
+import { slides, type Slide } from "../../data/slides";
+import { useFitText } from "../../lib/useFitText";
+import { useFinePointer } from "../../lib/useMedia";
+import { useDeck } from "./deckContext";
+import CountUp from "./CountUp";
+import SlideThumb from "./SlideThumb";
+
+/** White field; narrow number column, label column, stacked at 0.85 as a solid mass. */
+export default function IndexSlide({ slide }: {slide: Slide;}) {
+  const { go } = useDeck();
+  const fine = useFinePointer();
+  const rows = slides.filter((s) => s.contentsLabel);
+  const rootRef = useRef<HTMLElement>(null);
+  const textRef = useRef<HTMLOListElement>(null);
+  const thumbRef = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState<Slide | null>(null);
+  const size = useFitText(
+    rootRef,
+    textRef,
+    (w, h) => ({ width: w * 0.92 * (1 - 0.337), height: h - w * 0.08 - 40 }),
+    slide.id
+  );
+
+  const place = (x: number, y: number) => {
+    if (thumbRef.current) thumbRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  };
+  useEffect(() => {
+    if (!hovered) return;
+    const onMove = (e: PointerEvent) => place(e.clientX + 28, e.clientY + 20);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [hovered]);
+
+  const onEnter = (row: Slide, e: MouseEvent) => {
+    place(e.clientX + 28, e.clientY + 20);
+    setHovered(row);
+  };
+  const onFocus = (row: Slide, e: FocusEvent<HTMLAnchorElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    place(r.right - 200, r.top);
+    setHovered(row);
+  };
+
+  return (
+    <section ref={rootRef} className="absolute inset-0 px-[var(--deck-margin)] pt-[var(--deck-margin)]" data-oid="a3e324a00b" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:h1|element:nav|expression:f7a0942c8959">
+      <h1 className="sr-only" data-oid="c70764a4d3">Contents</h1>
+      <nav aria-label="Contents" data-oid="b29b7ca92e">
+        <ol ref={textRef} className="deck-display" style={{ fontSize: size ? `${size}px` : "8cqw" }} data-oid="089207f1a1" data-oid-style-dynamic="fontSize">
+          {rows.map((row, i) =>
+          <li key={row.id} data-oid="2f1544cae9" data-oid-shared="true">
+              <Link
+              to={row.route}
+              onClick={(e) => {
+                e.preventDefault();
+                go(row.route);
+              }}
+              onMouseEnter={(e) => onEnter(row, e)}
+              onMouseLeave={() => setHovered(null)}
+              onFocus={(e) => onFocus(row, e)}
+              onBlur={() => setHovered(null)}
+              className="group relative flex w-full items-baseline text-foreground outline-none" data-oid="5a5edcc1f0" data-oid-shared="true">
+              
+                <span
+                aria-hidden="true"
+                className="absolute inset-y-0 -left-[var(--deck-margin)] -right-[var(--deck-margin)] origin-left scale-x-0 bg-foreground transition-transform duration-[220ms] ease-[var(--ease-out)] group-hover:scale-x-100 group-focus-visible:scale-x-100" data-oid="d114579af4" data-oid-shared="true" />
+              
+                <span className="relative w-[33.7%] shrink-0 transition-[transform,color] duration-[220ms] ease-[var(--ease-out)] group-hover:translate-x-[24px] group-hover:text-background group-focus-visible:translate-x-[24px] group-focus-visible:text-background" data-oid="546b90288f" data-oid-shared="true">
+                  <CountUp to={parseInt(row.number, 10)} duration={400} delay={i * 40} pad={2} />
+                </span>
+                <span className="deck-mask-x relative" data-oid="38f990bfcd" data-oid-shared="true">
+                  <span
+                  data-fit-line
+                  className="deck-wipe-x whitespace-nowrap transition-colors duration-[120ms] group-hover:text-background group-hover:delay-[80ms] group-focus-visible:text-background"
+                  style={{ "--delay": `${i * 40}ms` } as CSSProperties} data-oid="b025dac71b" data-oid-shared="true" data-oid-style-dynamic="*">
+                  
+                    {row.contentsLabel}
+                  </span>
+                </span>
+                <span className="sr-only" data-oid="594623423b" data-oid-shared="true">
+                  {` — slide ${row.number}: ${row.headline.join(" ")}`}
+                </span>
+              </Link>
+            </li>
+          )}
+        </ol>
+      </nav>
+      {hovered && fine &&
+      <div
+        ref={thumbRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-30 w-[180px]"
+        style={{ transition: "transform var(--dur-cursor) var(--ease-spring)" }} data-oid="44d1be4aaa">
+        
+          <SlideThumb slide={hovered} />
+        </div>
+      }
+    </section>);
+
+}
