@@ -1,0 +1,12 @@
+{
+  "extends": "../../packages/config/tsconfig.react.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "types": ["react", "react-dom", "node"],
+    "paths": {
+      "@/*": ["./client/*"],
+      "@shared/*": ["./shared/*"]
+    }
+  },
+  "include": ["client", "server", "shared", "vite.config.ts", "vite.config.server.ts"]
+}
