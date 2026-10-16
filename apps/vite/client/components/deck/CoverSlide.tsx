@@ -32,7 +32,7 @@ export default function CoverSlide({ slide }: {slide: Slide;}) {
         <span data-fit-line aria-hidden="true" className="inline-block whitespace-nowrap" data-oid="c9199e49ce">
           {word.split("").map((ch, i) =>
           <span key={i} className="deck-mask-inline" data-oid="a6a72543ca" data-oid-shared="true">
-              <span className="deck-rise" style={{ "--dur": "200ms", "--delay": `${120 + i * 25}ms` } as CSSProperties} data-oid="ba776abd2f" data-oid-shared="true" data-oid-style-dynamic="*">
+              <span className="deck-rise" style={{ "--dur": "200ms", "--delay": `${120 + i * 25}ms` } as CSSProperties} data-oid="ba776abd2f" data-oid-shared="true" data-oid-style-dynamic="--delay">
                 {ch}
               </span>
             </span>

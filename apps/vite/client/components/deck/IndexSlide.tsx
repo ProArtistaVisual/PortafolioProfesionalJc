@@ -44,7 +44,7 @@ export default function IndexSlide({ slide }: {slide: Slide;}) {
   };
 
   return (
-    <section ref={rootRef} className="absolute inset-0 px-[var(--deck-margin)] pt-[var(--deck-margin)]" data-oid="a3e324a00b" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:h1|element:nav|expression:f7a0942c8959">
+    <section ref={rootRef} className="absolute inset-0 px-[var(--deck-margin)] pt-[var(--deck-margin)]" data-oid="a3e324a00b" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:h1|element:nav|expression:a6e503c62389">
       <h1 className="sr-only" data-oid="c70764a4d3">Contents</h1>
       <nav aria-label="Contents" data-oid="b29b7ca92e">
         <ol ref={textRef} className="deck-display" style={{ fontSize: size ? `${size}px` : "8cqw" }} data-oid="089207f1a1" data-oid-style-dynamic="fontSize">
@@ -73,7 +73,7 @@ export default function IndexSlide({ slide }: {slide: Slide;}) {
                   <span
                   data-fit-line
                   className="deck-wipe-x whitespace-nowrap transition-colors duration-[120ms] group-hover:text-background group-hover:delay-[80ms] group-focus-visible:text-background"
-                  style={{ "--delay": `${i * 40}ms` } as CSSProperties} data-oid="b025dac71b" data-oid-shared="true" data-oid-style-dynamic="*">
+                  style={{ "--delay": `${i * 40}ms` } as CSSProperties} data-oid="b025dac71b" data-oid-shared="true" data-oid-style-dynamic="--delay">
                   
                     {row.contentsLabel}
                   </span>

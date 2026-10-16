@@ -20,7 +20,7 @@ export default function DetailSlide({ slide, media, headline, body }: DetailSlid
           {headline ??
           slide.headline.map((line, i) =>
           <span key={i} className="deck-mask" data-oid="51870cb21a" data-oid-shared="true">
-                <span className="deck-rise whitespace-nowrap" style={{ "--delay": `${i * 70}ms` } as CSSProperties} data-oid="976d7b0115" data-oid-shared="true" data-oid-style-dynamic="*">
+                <span className="deck-rise whitespace-nowrap" style={{ "--delay": `${i * 70}ms` } as CSSProperties} data-oid="976d7b0115" data-oid-shared="true" data-oid-style-dynamic="--delay">
                   {line}
                 </span>
               </span>

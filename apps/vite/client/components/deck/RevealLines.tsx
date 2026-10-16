@@ -53,7 +53,7 @@ export default function RevealLines({ text, className, stagger = 30 }: RevealLin
       {lines ?
       lines.map((line, i) =>
       <span key={i} className="deck-mask" data-oid="c93861985b" data-oid-shared="true">
-              <span className="deck-rise" style={{ "--delay": `${120 + i * stagger}ms` } as CSSProperties} data-oid="55426eece8" data-oid-shared="true" data-oid-style-dynamic="*">
+              <span className="deck-rise" style={{ "--delay": `${120 + i * stagger}ms` } as CSSProperties} data-oid="55426eece8" data-oid-shared="true" data-oid-style-dynamic="--delay">
                 {line}
               </span>
             </span>

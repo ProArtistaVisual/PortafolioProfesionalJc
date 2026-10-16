@@ -19,7 +19,7 @@ export default function StatementSlide({ slide }: {slide: Slide;}) {
     <section
       ref={rootRef}
       className="absolute inset-0 flex items-center"
-      style={{ "--slide-accent": colorVar[slide.accent] } as CSSProperties} data-oid="9b97e3a881" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true" data-oid-style-dynamic="*">
+      style={{ "--slide-accent": colorVar[slide.accent] } as CSSProperties} data-oid="9b97e3a881" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true" data-oid-style-dynamic="--slide-accent">
       
       <h1
         ref={textRef}
@@ -31,7 +31,7 @@ export default function StatementSlide({ slide }: {slide: Slide;}) {
             <span
             data-fit-line
             className="deck-rise whitespace-nowrap"
-            style={{ "--delay": `${i * 70}ms` } as CSSProperties} data-oid="bbac4b3474" data-oid-shared="true" data-oid-style-dynamic="*">
+            style={{ "--delay": `${i * 70}ms` } as CSSProperties} data-oid="bbac4b3474" data-oid-shared="true" data-oid-style-dynamic="--delay">
             
               {line.split(" ").map((word, j) =>
             <Fragment key={j}>

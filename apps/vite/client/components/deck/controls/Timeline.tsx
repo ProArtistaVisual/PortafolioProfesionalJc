@@ -67,7 +67,7 @@ export default function Timeline({ items, value, onChange }: TimelineProps) {
         <div key={value} data-oid="9cef2c4d93">
           <h2 className="deck-display mt-[1.6cqw]" style={{ fontSize: "6.4cqw" }} data-oid="91b4e715a2">
             <span className="deck-mask" data-oid="2b205b898b">
-              <span className="deck-rise" style={{ "--dur": "260ms" } as CSSProperties} data-oid="672e4a65af" data-oid-style-dynamic="*">
+              <span className="deck-rise" style={{ "--dur": "260ms" } as CSSProperties} data-oid="672e4a65af">
                 {item.title}
               </span>
             </span>
