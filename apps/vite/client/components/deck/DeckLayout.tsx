@@ -20,6 +20,7 @@ import Transition, { type WipeState } from "./Transition";
 import Footer from "./Footer";
 import Mark from "./Mark";
 import Cursor from "./Cursor";
+import NavHints from "./NavHints";
 import "../../styles/deck.css";
 
 const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
@@ -36,6 +37,7 @@ export default function DeckLayout() {
   const current = index >= 0 ? slides[index] : null;
 
   const [wipe, setWipe] = useState<WipeState | null>(null);
+  const [side, setSide] = useState<"left" | "right" | null>(null);
   const wipeRef = useRef<WipeState | null>(null);
   wipeRef.current = wipe;
   const busy = useRef(false);
@@ -182,6 +184,18 @@ export default function DeckLayout() {
     prev();
   };
 
+  const onFrameMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (isOverview) return;
+    const target = e.target as HTMLElement;
+    if (target.closest(NO_NAV)) {
+      if (side) setSide(null);
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const next = e.clientX - rect.left > rect.width / 2 ? "right" : "left";
+    if (next !== side) setSide(next);
+  };
+
   const onTouchStart = (e: TouchEvent<HTMLDivElement>) => {
     const t = e.touches[0];
     const target = e.target as HTMLElement;
@@ -217,12 +231,20 @@ export default function DeckLayout() {
           aria-label={deck.title}
           className={cn("deck-frame outline-none", fieldBg[field], fieldText[ink])}
           onClick={onFrameClick}
+          onMouseMove={onFrameMove}
+          onMouseLeave={() => setSide(null)}
+          data-nav={!isOverview && index >= 0}
+          data-can-prev={index > 0}
+          data-can-next={index >= 0 && index < slides.length - 1}
           onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd} data-oid="6e0509b6fe" data-oid-classname-dynamic="true">
+          onTouchEnd={onTouchEnd} data-oid="6e0509b6fe" data-oid-classname-dynamic="true" data-oid-text-editable="false">
           
           <Suspense fallback={null}>
             <Outlet />
           </Suspense>
+          {!isOverview && index >= 0 &&
+          <NavHints side={side} canPrev={index > 0} canNext={index < slides.length - 1} />
+          }
           <Footer />
           <Mark />
           <Transition wipe={wipe} />

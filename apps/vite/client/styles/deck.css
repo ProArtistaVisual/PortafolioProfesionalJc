@@ -132,12 +132,16 @@
   transition: transform var(--dur-cursor) var(--ease-spring), opacity var(--dur-cursor) linear;
 }
 .deck-cursor-dot[data-mode="link"],
-.deck-cursor-dot[data-mode="drag"] { transform: scale(0.6667); }
+.deck-cursor-dot[data-mode="drag"],
+.deck-cursor-dot[data-mode="prev"],
+.deck-cursor-dot[data-mode="next"] { transform: scale(0.6667); }
 .deck-cursor-dot[data-mode="image"] { transform: scale(1); }
 .deck-cursor-dot[data-mode="text"] { transform: scale(0); opacity: 0; }
 .deck-cursor-label { opacity: 0; transition: opacity var(--dur-cursor) linear; }
 .deck-cursor-dot[data-mode="image"] .deck-cursor-open,
-.deck-cursor-dot[data-mode="drag"] .deck-cursor-drag { opacity: 1; }
+.deck-cursor-dot[data-mode="drag"] .deck-cursor-drag,
+.deck-cursor-dot[data-mode="prev"] .deck-cursor-prev,
+.deck-cursor-dot[data-mode="next"] .deck-cursor-next { opacity: 1; }
 .deck-cursor-bar { opacity: 0; transition: opacity var(--dur-cursor) linear; }
 .deck-cursor-bar[data-mode="text"] { opacity: 1; }
 

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-type Mode = "default" | "link" | "image" | "text" | "drag";
+type Mode = "default" | "link" | "image" | "text" | "drag" | "prev" | "next";
 
-function resolve(target: EventTarget | null): {mode: Mode;line?: number;} {
+function resolve(target: EventTarget | null, x: number): {mode: Mode;line?: number;} {
   if (!(target instanceof Element)) return { mode: "default" };
   const tagged = target.closest<HTMLElement>("[data-cursor]");
   if (tagged) return { mode: tagged.dataset.cursor as Mode || "default" };
@@ -11,6 +11,13 @@ function resolve(target: EventTarget | null): {mode: Mode;line?: number;} {
   if (p) {
     const lh = parseFloat(getComputedStyle(p).lineHeight);
     return { mode: "text", line: Number.isFinite(lh) ? lh : 24 };
+  }
+  const frame = target.closest<HTMLElement>(".deck-frame[data-nav='true']");
+  if (frame) {
+    const rect = frame.getBoundingClientRect();
+    const right = x - rect.left > rect.width / 2;
+    if (right && frame.dataset.canNext === "true") return { mode: "next" };
+    if (!right && frame.dataset.canPrev === "true") return { mode: "prev" };
   }
   return { mode: "default" };
 }
@@ -29,7 +36,7 @@ export default function Cursor() {
       if (posRef.current) posRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       setVisible(true);
       if (dragging.current) return;
-      const next = resolve(e.target);
+      const next = resolve(e.target, e.clientX);
       setMode(next.mode);
       if (next.line) setLine(next.line);
     };
@@ -64,6 +71,8 @@ export default function Cursor() {
         className="deck-cursor-dot absolute -left-[36px] -top-[36px] flex h-[72px] w-[72px] items-center justify-center rounded-full bg-background" data-oid="98482172aa">
         
         <span className="deck-cursor-label deck-cursor-open absolute text-[12px] font-medium tracking-[0.06em] text-foreground" data-oid="aae2c2ec1d">OPEN</span>
+        <span className="deck-cursor-label deck-cursor-prev absolute text-[22px] font-medium leading-none text-foreground" data-oid="41ae162b77">←</span>
+        <span className="deck-cursor-label deck-cursor-next absolute text-[22px] font-medium leading-none text-foreground" data-oid="20b12cdf2e">→</span>
         <span className="deck-cursor-label deck-cursor-drag absolute text-[28px] font-medium leading-none text-foreground" data-oid="5c3de88f88">‹ ›</span>
       </div>
       <div
