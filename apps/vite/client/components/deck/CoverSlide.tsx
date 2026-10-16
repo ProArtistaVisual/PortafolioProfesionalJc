@@ -11,8 +11,13 @@ export default function CoverSlide({ slide }: {slide: Slide;}) {
 
   return (
     <section ref={rootRef} className="absolute inset-0 overflow-hidden bg-foreground" data-oid="8721b7b2dc" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#c4cdd2]" data-oid="8771a7eacb" />
-      <div className="deck-photo absolute inset-x-0 top-[8%] bottom-0 bg-[#c4cdd2]" data-oid="8a1819aa38" data-oid-text-editable="false" data-oid-text-source="expression:4ea483655b05|element:div">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#c6cdd0]" data-oid="8771a7eacb" />
+      <div
+        className="deck-photo absolute inset-x-0 top-[8%] bottom-0"
+        style={{
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 6%, #000 18%)",
+          maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 6%, #000 18%)",
+        }} data-oid="8a1819aa38">
         {slide.image &&
         <img
           src={slide.image.src}
@@ -23,7 +28,6 @@ export default function CoverSlide({ slide }: {slide: Slide;}) {
           }} data-oid="8485a42cc2" />
 
         }
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[12%] bg-gradient-to-b from-[#c4cdd2] to-transparent" data-oid="d8e7e47905" />
       </div>
       <h1
         ref={textRef}
