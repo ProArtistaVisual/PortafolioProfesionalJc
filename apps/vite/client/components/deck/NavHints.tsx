@@ -8,7 +8,7 @@ type Side = "left" | "right" | null;
  */
 export default function NavHints({ side, canPrev, canNext }: {side: Side;canPrev: boolean;canNext: boolean;}) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20" data-oid="00d05c12b4" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="expression:e1a190212371|expression:5e6615fd9953|element:p">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20" data-oid="00d05c12b4" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="expression:374a4406823f|expression:19dd2a713fe2|element:p">
       {canPrev &&
       <div
         data-active={side === "left"}
