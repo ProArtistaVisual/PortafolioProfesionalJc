@@ -1,4 +1,5 @@
 import type { Field } from "../styles/tokens"
+import { assetPath } from "../lib/assetPath"
 
 export type Template = "cover" | "index" | "statement" | "detail"
 
@@ -61,12 +62,9 @@ export const deck = {
 }
 
 const IMG = {
-  cover:
-    "https://images.unsplash.com/photo-1565470921607-2fabedd2dd86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzYzODN8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGhhaXIlMjB3aW5kJTIwcG9ydHJhaXR8ZW58MHwwfHx8MTc5MDE4MjMwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-  hand:
-    "https://images.unsplash.com/photo-1498075702571-ecb018f3752d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzYzODN8MHwxfHNlYXJjaHwzfHxoYW5kJTIwZHJhd24lMjBpbmslMjBza2V0Y2glMjBwYXBlcnxlbnwwfDB8fHwxNzkwMTgyNDUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-  modular:
-    "https://images.unsplash.com/photo-1524347056892-b804ce62bf38?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzYzODN8MHwxfHNlYXJjaHwzfHxtb2R1bGFyJTIwZ3JpZCUyMGFyY2hpdGVjdHVyZSUyMGZhY2FkZXxlbnwwfDB8fHwxNzkwMTgyNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+  cover: assetPath("mercury-stock/adobe-stock-1156711737-fd4e127f0749.jpg"),
+  hand: assetPath("mercury-stock/adobe-stock-309733534-b95125817997.jpg"),
+  modular: assetPath("mercury-stock/adobe-stock-335073154-8b7616655cbd.jpg"),
 }
 
 /**
@@ -87,7 +85,7 @@ export const slides: Slide[] = [
     body: "Three shifts shaping how design teams will work in 2027.",
     image: {
       src: IMG.cover,
-      alt: "Portrait of a woman with wind-blown hair falling across her face",
+      alt: "Close-up portrait of a woman with wet hair",
       caption: "Forecast 2027",
     },
   },
@@ -149,8 +147,8 @@ export const slides: Slide[] = [
     },
     image: {
       src: IMG.hand,
-      alt: "A hand lettering on tracing paper with a mechanical pencil",
-      caption: "After — lettering on tracing paper",
+      alt: "A designer's hand lettering with pen and ink on paper",
+      caption: "After — hand lettering in ink",
     },
   },
   {
@@ -188,7 +186,7 @@ export const slides: Slide[] = [
     },
     image: {
       src: IMG.modular,
-      alt: "White and orange modular building facade",
+      alt: "Close-up of a modern yellow modular facade",
       caption: "One grid, many configurations",
     },
     roles: [
