@@ -1,5 +1,4 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from "react"
-import { Navigate } from "react-router-dom"
 import { ThemeProvider } from "next-themes"
 import { BrowserRouter, Route, Routes } from "./lib/router"
 import DeckLayout from "./components/deck/DeckLayout"
@@ -11,6 +10,7 @@ const pages: Record<string, LazyExoticComponent<ComponentType>> = Object.fromEnt
   Object.keys(pageLoaders).map((id) => [id, lazy(() => prefetchPage(id))]),
 )
 const OverviewPage = pages.overview
+const CoverPage = pages[slides[0].id]
 
 export default function App() {
   return (
@@ -18,7 +18,7 @@ export default function App() {
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route element={<DeckLayout />}>
-            <Route path="/" element={<Navigate to={slides[0].route} replace />} />
+            <Route path="/" element={<CoverPage />} />
             {slides.map((slide) => {
               const Page = pages[slide.id]
               return <Route key={slide.id} path={slide.route} element={<Page />} />

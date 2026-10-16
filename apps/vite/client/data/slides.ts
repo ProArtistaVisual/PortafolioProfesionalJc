@@ -276,5 +276,6 @@ export function getSlide(id: string): Slide {
 
 export function slideIndexByPath(pathname: string): number {
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname
+  if (clean === "/" || clean === "") return 0
   return slides.findIndex((s) => s.route === clean)
 }

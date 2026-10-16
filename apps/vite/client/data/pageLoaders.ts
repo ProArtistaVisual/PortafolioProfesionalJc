@@ -36,5 +36,6 @@ export function prefetchPage(id: string): Promise<PageModule> {
 
 export function pageIdForPath(pathname: string): string | null {
   if (pathname === overviewRoute) return "overview"
+  if (pathname === "/" || pathname === "") return slides[0].id
   return slides.find((s) => s.route === pathname)?.id ?? null
 }
