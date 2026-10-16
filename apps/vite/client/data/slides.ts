@@ -62,7 +62,7 @@ export const deck = {
 }
 
 const IMG = {
-  cover: assetPath("mercury-stock/adobe-stock-255796854-2a11c65aef8f.jpg"),
+  cover: assetPath("mercury-stock/adobe-stock-512776710-df28aad1d2ae.jpg"),
   hand: assetPath("mercury-stock/adobe-stock-309733534-b95125817997.jpg"),
   modular: assetPath("mercury-stock/adobe-stock-335073154-8b7616655cbd.jpg"),
 }
@@ -85,7 +85,7 @@ export const slides: Slide[] = [
     body: "Three shifts shaping how design teams will work in 2027.",
     image: {
       src: IMG.cover,
-      alt: "Dramatic black-and-white studio portrait of a man against a black background",
+      alt: "Portrait of a young woman with loose hair against a grey studio wall",
       caption: "Forecast 2027",
     },
   },
