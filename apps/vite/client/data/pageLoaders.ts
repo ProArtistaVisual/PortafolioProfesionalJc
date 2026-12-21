@@ -17,6 +17,7 @@ export const pageLoaders: Record<string, Loader> = {
   "09-trend-3-detail": () => import("../pages/Slide09Trend3Detail"),
   "10-galeria-bn": () => import("../pages/Slide10GalleryBN"),
   "11-galeria-color": () => import("../pages/Slide11GalleryColor"),
+  "12-efectos-photoshop": () => import("../pages/Slide12EfectosPhotoshop"),
   "10-close": () => import("../pages/Slide10Close"),
   overview: () => import("../pages/Overview"),
 }
