@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
 import type { Slide } from "../../data/slides";
 import { useFitText } from "../../lib/useFitText";
 
@@ -24,16 +24,59 @@ export default function CoverSlide({ slide }: {slide: Slide;}) {
     rootRef.current?.style.setProperty("--py", "0");
   };
 
+  /** Scroll (wheel / trackpad / touch drag / page scroll) → --sy in the range -1…1, easing back to 0 when idle. */
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    let sy = 0;
+    let idle = 0;
+    let touchY: number | null = null;
+    let lastPageY = window.scrollY;
+    const apply = (delta: number) => {
+      sy = Math.max(-1, Math.min(1, sy + delta));
+      el.style.setProperty("--sy", sy.toFixed(3));
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => {
+        sy = 0;
+        el.style.setProperty("--sy", "0");
+      }, 650);
+    };
+    const onWheel = (e: WheelEvent) => apply(e.deltaY / 500);
+    const onTouchStart = (e: TouchEvent) => {
+      touchY = e.touches[0]?.clientY ?? null;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const y = e.touches[0]?.clientY;
+      if (touchY == null || y == null) return;
+      apply((touchY - y) / 300);
+      touchY = y;
+    };
+    const onScroll = () => {
+      apply((window.scrollY - lastPageY) / 300);
+      lastPageY = window.scrollY;
+    };
+    el.addEventListener("wheel", onWheel, { passive: true });
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(idle);
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
   return (
     <section
       ref={rootRef}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       className="absolute inset-0 overflow-hidden bg-foreground">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#8CBEB2]" />
       <div
         className="absolute inset-0 transition-transform duration-[700ms] ease-[var(--ease-out)] will-change-transform"
-        style={{ transform: "translate3d(calc(var(--px, 0) * -1.2cqw), calc(var(--py, 0) * -0.8cqw), 0) scale(1.05)" }}>
+        style={{ transform: "translate3d(calc(var(--px, 0) * -1.2cqw), calc(var(--py, 0) * -0.8cqw + var(--sy, 0) * -2cqw), 0) scale(1.05)" }}>
       <div
         className="deck-photo absolute inset-x-0 top-[8%] bottom-0"
         style={{
@@ -65,7 +108,7 @@ export default function CoverSlide({ slide }: {slide: Slide;}) {
               <span
                 key={i}
                 className="inline-block transition-transform duration-[500ms] ease-[var(--ease-out)] will-change-transform"
-                style={{ transform: `translate3d(calc(var(--px, 0) * ${depth}cqw), calc(var(--py, 0) * ${depth * 0.8}cqw), 0)` }}>
+                style={{ transform: `translate3d(calc(var(--px, 0) * ${depth}cqw), calc(var(--py, 0) * ${depth * 0.8}cqw + var(--sy, 0) * ${depth * 2.2}cqw), 0)` }}>
                 <span className="deck-mask-inline">
                   <span className="deck-rise" style={{ "--dur": "200ms", "--delay": `${120 + i * 25}ms` } as CSSProperties}>
                     {ch}

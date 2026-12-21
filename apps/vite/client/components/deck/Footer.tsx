@@ -20,17 +20,17 @@ export default function Footer() {
   if (current?.template === "cover") {
     return (
       <div className="absolute inset-x-0 bottom-[var(--deck-margin)] z-20 text-[9px] font-medium uppercase leading-[1.15] tracking-[0.06em]">
-        <p className="absolute bottom-0 left-[var(--deck-margin)]">
+        <p className="absolute bottom-0 left-[var(--deck-margin)] bg-foreground px-[6px] py-[4px] text-background">
           {deck.title}
           <br />
           {deck.audience}
         </p>
-        <p className="absolute bottom-0 left-[33.5%]">
+        <p className="absolute bottom-0 left-[33.5%] bg-foreground px-[6px] py-[4px] text-background">
           {deck.dateIntro}
           <br />
           <time dateTime="2026-09-23">{deck.date}</time>
         </p>
-        <p className="absolute bottom-0 left-[62.5%]">
+        <p className="absolute bottom-0 left-[62.5%] bg-foreground px-[6px] py-[4px] text-background">
           {deck.presenterIntro}
           <br />
           {deck.presenter}
