@@ -3,37 +3,37 @@ colors:
   primitives:
     expressive:
       primary:
-        "100": 17.8 90.2% 92%
-        "300": 16.4 89.6% 73.5%
-        "500": 16.2 88.1% 53.9%
-        "700": 17.4 84.9% 39%
-        "900": 17.5 88% 22.9%
+        "100": 21 90.9% 91.4%
+        "300": 19.8 89.9% 72.9%
+        "500": 19.3 88.9% 54.1%
+        "700": 19.5 84.9% 39%
+        "900": 19.6 86% 22.4%
       secondary:
-        "100": 54.4 91.5% 90.8%
-        "300": 55.2 91.2% 73.1%
-        "500": 55.1 91.2% 55.3%
-        "700": 55.1 90.2% 40%
-        "900": 54.7 91.1% 22%
+        "100": 36.4 84.6% 92.4%
+        "300": 34.8 86.3% 80%
+        "500": 34.7 86% 66.5%
+        "700": 34.7 63.3% 47.1%
+        "900": 34.9 70.5% 25.3%
       tertiary:
-        "100": 0 0% 90.2%
-        "300": 0 0% 60%
-        "500": 0 0% 30.2%
-        "700": 0 0% 10.2%
-        "900": 0 0% 0%
+        "100": 166.2 30.2% 91.6%
+        "300": 166 27.8% 78.8%
+        "500": 165.6 27.8% 64.7%
+        "700": 165.8 23.4% 46.1%
+        "900": 165.9 26.6% 25.1%
     neutral:
       neutral:
-        "100": 0 0% 100%
-        "300": 0 0% 90.2%
-        "500": 0 0% 54.9%
-        "700": 0 0% 20%
-        "900": 0 0% 0%
+        "100": 51.8 66.2% 84.9%
+        "300": 46 37.6% 75.5%
+        "500": 15 9.5% 58.8%
+        "700": 338.8 7.8% 42.9%
+        "900": 338.8 10.2% 32.7%
     status:
       danger:
-        "100": 17.8 90.2% 92%
-        "300": 16.4 89.6% 73.5%
-        "500": 16.2 88.1% 53.9%
-        "700": 17.4 84.9% 39%
-        "900": 17.5 88% 22.9%
+        "100": 21 90.9% 91.4%
+        "300": 19.8 89.9% 72.9%
+        "500": 19.3 88.9% 54.1%
+        "700": 19.5 84.9% 39%
+        "900": 19.6 86% 22.4%
       success:
         "100": 136.8 55.6% 91.2%
         "300": 138.8 52.2% 68.8%
@@ -41,11 +41,11 @@ colors:
         "700": 140 69.6% 27.1%
         "900": 142.9 71.4% 15.1%
       warning:
-        "100": 54.4 91.5% 90.8%
-        "300": 55.2 91.2% 73.1%
-        "500": 55.1 91.2% 55.3%
-        "700": 55.1 90.2% 40%
-        "900": 54.7 91.1% 22%
+        "100": 36.4 84.6% 92.4%
+        "300": 34.8 86.3% 80%
+        "500": 34.7 86% 66.5%
+        "700": 34.7 63.3% 47.1%
+        "900": 34.9 70.5% 25.3%
   semantic:
     accent: "{color.neutral.neutral.900}"
     accent-foreground: "{color.neutral.neutral.100}"
@@ -71,15 +71,15 @@ colors:
     warning: "{color.status.warning.500}"
     warning-foreground: "{color.neutral.neutral.900}"
 description: "Swiss poster-deck system: black-weight neo-grotesque uppercase set
-  edge to edge on flat fields of black, white, signal yellow and orange. Hard
-  edges, no tints, no radii."
+  edge to edge on flat fields of plum ink, cream, signal orange, amber and mint.
+  Hard edges, no gradients, no radii."
 font:
   archivo:
     cssFamilyName: Archivo
     fallback: sans-serif
     source: google
     sourceFamilyId: Archivo
-id: a1a3db68-f7c6-4c11-98e9-0d629a72178f
+id: acc615f6-7b87-4e95-9692-13d8a9ec3b9a
 radii:
   full: 9999px
   lg: 0px
@@ -136,4 +136,4 @@ type:
 version: 1
 ---
 
-Swiss poster-deck system: black-weight neo-grotesque uppercase set edge to edge on flat fields of black, white, signal yellow and orange. Hard edges, no tints, no radii.
+Swiss poster-deck system: black-weight neo-grotesque uppercase set edge to edge on flat fields of plum ink, cream, signal orange, amber and mint. Hard edges, no gradients, no radii.

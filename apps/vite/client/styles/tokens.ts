@@ -4,10 +4,10 @@ import type { CSSProperties } from "react"
 export type Field = "black" | "white" | "yellow" | "orange"
 
 export const colors: Record<Field, string> = {
-  black: "#000000",
-  white: "#FFFFFF",
-  yellow: "#F5E425",
-  orange: "#F15A22",
+  black: "var(--foreground)",
+  white: "var(--background)",
+  yellow: "var(--secondary)",
+  orange: "var(--primary)",
 }
 
 /** Semantic theme classes that map 1:1 onto the four values above. */

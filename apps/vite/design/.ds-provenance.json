@@ -3,68 +3,72 @@
   "contrast": [
     {
       "pair": "base",
-      "ratio": 21,
-      "level": "AAA",
+      "ratio": 6.76,
+      "level": "AA",
       "advisory": false
     },
     {
       "pair": "card",
-      "ratio": 21,
-      "level": "AAA",
+      "ratio": 6.76,
+      "level": "AA",
       "advisory": false
     },
     {
       "pair": "popover",
-      "ratio": 21,
-      "level": "AAA",
+      "ratio": 6.76,
+      "level": "AA",
       "advisory": false
     },
     {
       "pair": "primary",
-      "ratio": 6.22,
-      "level": "AA",
+      "ratio": 2.58,
+      "level": "fail",
       "advisory": false
     },
     {
       "pair": "secondary",
-      "ratio": 16,
-      "level": "AAA",
+      "ratio": 4.5,
+      "level": "AA",
       "advisory": false
     },
     {
       "pair": "muted",
-      "ratio": 21,
-      "level": "AAA",
+      "ratio": 6.76,
+      "level": "AA",
       "advisory": false
     },
     {
       "pair": "accent",
-      "ratio": 21,
-      "level": "AAA",
+      "ratio": 6.76,
+      "level": "AA",
       "advisory": false
     },
     {
       "pair": "destructive",
-      "ratio": 6.22,
-      "level": "AA",
+      "ratio": 2.58,
+      "level": "fail",
       "advisory": false
     },
     {
       "pair": "success",
-      "ratio": 6.38,
-      "level": "AA",
+      "ratio": 2.48,
+      "level": "fail",
       "advisory": true
     },
     {
       "pair": "warning",
-      "ratio": 16,
-      "level": "AAA",
+      "ratio": 4.5,
+      "level": "AA",
       "advisory": true
     }
   ],
-  "warnings": [],
-  "sourceHash": "ee95643ec354fed6bccab44c6c6dc4f92034a2fdee5dfb2769de09be67f56441",
-  "documentHash": "7fbc2f60ab40d130dd78b1f624c8afc59c90355375113b3da66948be99f93b9e",
-  "compiledHash": "ffd4369ef559e6d53c9628084f6ccfe9b8a873ba08102c70d11fc2b1a3db8b4b",
-  "fontLoadingHash": "3f992c1ed829b2edf5e2c3c4987c109b9f31de43310a23339c45bfb8b212fb41"
+  "warnings": [
+    "low contrast: primary is 2.58:1; below the 3:1 large-text floor",
+    "low contrast: destructive is 2.58:1; below the 3:1 large-text floor"
+  ],
+  "sourceHash": "25c4e1aaed02318fda54d5892cc397613554f5d4c660168c1cb7033cdc4b393f",
+  "documentHash": "384ccf6b70e68b02122ca05d1743be529403587b3a6239faf2167452acd8c94a",
+  "compiledHash": "ed44ddb9bd468086c03e1996f8f8fbfb90ca9a87111013ee3971ea10d153abd1",
+  "fontLoadingHash": "3f992c1ed829b2edf5e2c3c4987c109b9f31de43310a23339c45bfb8b212fb41",
+  "compilerVersion": 1
 }
