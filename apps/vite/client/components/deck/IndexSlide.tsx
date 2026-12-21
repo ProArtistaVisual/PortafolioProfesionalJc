@@ -19,7 +19,7 @@ export default function IndexSlide({ slide }: {slide: Slide;}) {
   const size = useFitText(
     rootRef,
     textRef,
-    (w, h) => ({ width: w * 0.92 * (1 - 0.337), height: h - w * 0.08 - 40 }),
+    (w, h) => ({ width: w * (slide.image ? 0.6 : 0.92) * (1 - 0.337), height: h - w * 0.08 - 40 }),
     slide.id
   );
 
@@ -44,12 +44,26 @@ export default function IndexSlide({ slide }: {slide: Slide;}) {
   };
 
   return (
-    <section ref={rootRef} className="absolute inset-0 px-[var(--deck-margin)] pt-[var(--deck-margin)]" data-oid="a3e324a00b" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="element:h1|element:nav|expression:a6e503c62389">
-      <h1 className="sr-only" data-oid="c70764a4d3">Contents</h1>
-      <nav aria-label="Contents" data-oid="b29b7ca92e">
-        <ol ref={textRef} className="deck-display" style={{ fontSize: size ? `${size}px` : "8cqw" }} data-oid="089207f1a1" data-oid-style-dynamic="fontSize">
+    <section ref={rootRef} className="absolute inset-0 px-[var(--deck-margin)] pt-[var(--deck-margin)]">
+      <h1 className="sr-only">Contenido</h1>
+      {slide.image &&
+      <figure className="absolute bottom-[var(--deck-margin)] right-[var(--deck-margin)] top-[var(--deck-margin)] w-[30%] overflow-hidden bg-foreground">
+          <img
+          src={slide.image.src}
+          alt={slide.image.alt}
+          className="h-full w-full object-cover"
+          onError={(event) => {
+            event.currentTarget.hidden = true;
+          }} />
+          <figcaption className="absolute bottom-0 left-0 bg-foreground px-[0.8cqw] py-[0.4cqw] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background">
+            {slide.image.caption}
+          </figcaption>
+        </figure>
+      }
+      <nav aria-label="Contenido" className={slide.image ? "relative w-[64%]" : "relative"}>
+        <ol ref={textRef} className="deck-display" style={{ fontSize: size ? `${size}px` : "8cqw" }}>
           {rows.map((row, i) =>
-          <li key={row.id} data-oid="2f1544cae9" data-oid-shared="true">
+          <li key={row.id}>
               <Link
               to={row.route}
               onClick={(e) => {
@@ -60,26 +74,26 @@ export default function IndexSlide({ slide }: {slide: Slide;}) {
               onMouseLeave={() => setHovered(null)}
               onFocus={(e) => onFocus(row, e)}
               onBlur={() => setHovered(null)}
-              className="group relative flex w-full items-baseline text-foreground outline-none" data-oid="5a5edcc1f0" data-oid-shared="true">
+              className="group relative flex w-full items-baseline text-foreground outline-none">
               
                 <span
                 aria-hidden="true"
-                className="absolute inset-y-0 -left-[var(--deck-margin)] -right-[var(--deck-margin)] origin-left scale-x-0 bg-foreground transition-transform duration-[220ms] ease-[var(--ease-out)] group-hover:scale-x-100 group-focus-visible:scale-x-100" data-oid="d114579af4" data-oid-shared="true" />
+                className="absolute inset-y-0 -left-[var(--deck-margin)] -right-[var(--deck-margin)] origin-left scale-x-0 bg-foreground transition-transform duration-[220ms] ease-[var(--ease-out)] group-hover:scale-x-100 group-focus-visible:scale-x-100" />
               
-                <span className="relative w-[33.7%] shrink-0 transition-[transform,color] duration-[220ms] ease-[var(--ease-out)] group-hover:translate-x-[24px] group-hover:text-background group-focus-visible:translate-x-[24px] group-focus-visible:text-background" data-oid="546b90288f" data-oid-shared="true">
+                <span className="relative w-[33.7%] shrink-0 transition-[transform,color] duration-[220ms] ease-[var(--ease-out)] group-hover:translate-x-[24px] group-hover:text-background group-focus-visible:translate-x-[24px] group-focus-visible:text-background">
                   <CountUp to={parseInt(row.number, 10)} duration={400} delay={i * 40} pad={2} />
                 </span>
-                <span className="deck-mask-x relative" data-oid="38f990bfcd" data-oid-shared="true">
+                <span className="deck-mask-x relative">
                   <span
                   data-fit-line
                   className="deck-wipe-x whitespace-nowrap transition-colors duration-[120ms] group-hover:text-background group-hover:delay-[80ms] group-focus-visible:text-background"
-                  style={{ "--delay": `${i * 40}ms` } as CSSProperties} data-oid="b025dac71b" data-oid-shared="true" data-oid-style-dynamic="--delay">
+                  style={{ "--delay": `${i * 40}ms` } as CSSProperties}>
                   
                     {row.contentsLabel}
                   </span>
                 </span>
-                <span className="sr-only" data-oid="594623423b" data-oid-shared="true">
-                  {` — slide ${row.number}: ${row.headline.join(" ")}`}
+                <span className="sr-only">
+                  {` — diapositiva ${row.number}: ${row.headline.join(" ")}`}
                 </span>
               </Link>
             </li>
@@ -91,7 +105,7 @@ export default function IndexSlide({ slide }: {slide: Slide;}) {
         ref={thumbRef}
         aria-hidden="true"
         className="pointer-events-none fixed left-0 top-0 z-30 w-[180px]"
-        style={{ transition: "transform var(--dur-cursor) var(--ease-spring)" }} data-oid="44d1be4aaa">
+        style={{ transition: "transform var(--dur-cursor) var(--ease-spring)" }}>
         
           <SlideThumb slide={hovered} />
         </div>

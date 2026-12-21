@@ -11,7 +11,7 @@ export default function StatementSlide({ slide }: {slide: Slide;}) {
   const size = useFitText(
     rootRef,
     textRef,
-    (w, h) => ({ width: w * 0.92, height: h - w * 0.08 - 36 }),
+    (w, h) => ({ width: w * (slide.image ? 0.6 : 0.92), height: h - w * 0.08 - 36 }),
     slide.id
   );
 
@@ -19,30 +19,44 @@ export default function StatementSlide({ slide }: {slide: Slide;}) {
     <section
       ref={rootRef}
       className="absolute inset-0 flex items-center"
-      style={{ "--slide-accent": colorVar[slide.accent] } as CSSProperties} data-oid="9b97e3a881" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true" data-oid-style-dynamic="--slide-accent">
+      style={{ "--slide-accent": colorVar[slide.accent] } as CSSProperties}>
       
       <h1
         ref={textRef}
         className="deck-display relative z-10 px-[var(--deck-margin)]"
-        style={{ fontSize: size ? `${size}px` : "12cqw" }} data-oid="d7938c51fd" data-oid-callsite-deletable="true" data-oid-callsite-editable="true" data-oid-style-dynamic="fontSize">
+        style={{ fontSize: size ? `${size}px` : "12cqw" }}>
         
         {slide.headline.map((line, i) =>
-        <span key={i} className="deck-mask" data-oid="adc066a552" data-oid-shared="true">
+        <span key={i} className="deck-mask">
             <span
             data-fit-line
             className="deck-rise whitespace-nowrap"
-            style={{ "--delay": `${i * 70}ms` } as CSSProperties} data-oid="bbac4b3474" data-oid-shared="true" data-oid-style-dynamic="--delay">
+            style={{ "--delay": `${i * 70}ms` } as CSSProperties}>
             
               {line.split(" ").map((word, j) =>
             <Fragment key={j}>
                   {j > 0 ? " " : null}
-                  <span className="deck-word" data-oid="ed203389cf" data-oid-shared="true">{word}</span>
+                  <span className="deck-word">{word}</span>
                 </Fragment>
             )}
             </span>
           </span>
         )}
       </h1>
+      {slide.image &&
+      <figure className="absolute bottom-[var(--deck-margin)] right-[var(--deck-margin)] top-[var(--deck-margin)] w-[30%] overflow-hidden bg-foreground">
+          <img
+          src={slide.image.src}
+          alt={slide.image.alt}
+          className="deck-drift h-full w-full object-cover"
+          onError={(event) => {
+            event.currentTarget.hidden = true;
+          }} />
+          <figcaption className="absolute bottom-0 left-0 bg-foreground px-[0.8cqw] py-[0.4cqw] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background">
+            {slide.image.caption}
+          </figcaption>
+        </figure>
+      }
       <FollowCircle />
     </section>);
 
