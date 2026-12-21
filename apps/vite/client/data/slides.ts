@@ -1,7 +1,7 @@
 import type { Field } from "../styles/tokens"
 import { assetPath } from "../lib/assetPath"
 
-export type Template = "cover" | "index" | "statement" | "detail"
+export type Template = "cover" | "index" | "statement" | "detail" | "gallery"
 
 export interface SlideStat {
   value: number
@@ -49,6 +49,7 @@ export interface Slide {
   stat?: SlideStat
   image?: SlideImage
   before?: SlideImage
+  gallery?: SlideImage[]
   roles?: RoleCopy[]
   timeline?: TimelineItem[]
 }
@@ -73,6 +74,14 @@ const IMG = {
   bancas: assetPath("mercury-attachments/bancas-lluvia.png"),
   cafe: assetPath("mercury-attachments/cafe-contraste.png"),
   golosa: assetPath("mercury-attachments/golosa-tiza.png"),
+  caballo: assetPath("mercury-attachments/caballo-luz.png"),
+  ajedrez: assetPath("mercury-attachments/ajedrez-silueta.png"),
+  retrato: assetPath("mercury-attachments/retrato-rayado.png"),
+  escaparate: assetPath("mercury-attachments/escaparate-maniquies.png"),
+  taza: assetPath("mercury-attachments/taza-london.png"),
+  breakdance: assetPath("mercury-attachments/breakdance-adoquin.png"),
+  paloma: assetPath("mercury-attachments/paloma-hdr.png"),
+  columpio: assetPath("mercury-attachments/columpio-reflejo.png"),
 }
 
 /**
@@ -291,9 +300,81 @@ export const slides: Slide[] = [
     ],
   },
   {
-    id: "10-close",
-    route: "/10-close",
+    id: "10-galeria-bn",
+    route: "/10-galeria-bn",
     number: "10",
+    section: "Galería — Blanco y negro",
+    template: "gallery",
+    field: "white",
+    ink: "black",
+    accent: "orange",
+    headline: ["LUZ DURA,", "NEGRO", "CERRADO"],
+    contentsLabel: "BLANCO Y NEGRO",
+    trendLabel: "Galería 01 / Blanco y negro",
+    body: "Siluetas, rayones de negativo y alto contraste: la calle reducida a luz y sombra.",
+    gallery: [
+      {
+        src: IMG.breakdance,
+        alt: "Bailarín de breakdance apoyado en una mano sobre el adoquín, en blanco y negro",
+        caption: "Breakdance sobre adoquín",
+      },
+      {
+        src: IMG.ajedrez,
+        alt: "Siluetas de dos hombres jugando ajedrez en la calle, en blanco y negro quemado",
+        caption: "Ajedrez en el parque",
+      },
+      {
+        src: IMG.retrato,
+        alt: "Retrato de perfil de un hombre con gafas sobre fondo negro con rayones de película",
+        caption: "Retrato — negativo rayado",
+      },
+      {
+        src: IMG.escaparate,
+        alt: "Maniquíes de un hombre cargando a una mujer en un escaparate, en blanco y negro dramático",
+        caption: "Escaparate — drama en vitrina",
+      },
+    ],
+  },
+  {
+    id: "11-galeria-color",
+    route: "/11-galeria-color",
+    number: "11",
+    section: "Galería — Color y efectos",
+    template: "gallery",
+    field: "black",
+    ink: "white",
+    accent: "yellow",
+    headline: ["COLOR,", "BARRIDO", "Y HDR"],
+    contentsLabel: "COLOR Y EFECTOS",
+    trendLabel: "Galería 02 / Color y efectos",
+    body: "Barridos de luz, HDR y saturación: el laboratorio digital convierte lo cotidiano en postal.",
+    gallery: [
+      {
+        src: IMG.columpio,
+        alt: "Columpio vacío reflejado en un charco sobre tierra y hojas secas, en tonos cálidos",
+        caption: "Columpio — reflejo en el charco",
+      },
+      {
+        src: IMG.caballo,
+        alt: "Escultura de caballo con alas sobre un barrido de luces de la ciudad de noche",
+        caption: "Caballo — barrido de luz",
+      },
+      {
+        src: IMG.paloma,
+        alt: "Paloma comiendo pan sobre el andén, con efecto HDR y colores saturados",
+        caption: "Paloma — HDR",
+      },
+      {
+        src: IMG.taza,
+        alt: "Taza con dibujos de Londres y bus rojo junto a una mantecada sobre un mantel",
+        caption: "Onces — bodegón de café",
+      },
+    ],
+  },
+  {
+    id: "10-close",
+    route: "/12-cierre",
+    number: "12",
     section: "Cierre",
     template: "statement",
     field: "orange",
