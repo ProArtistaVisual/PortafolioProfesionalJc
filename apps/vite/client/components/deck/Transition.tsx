@@ -19,7 +19,7 @@ export default function Transition({ wipe }: {wipe: WipeState | null;}) {
         "deck-wipe-overlay pointer-events-none absolute inset-0 z-40",
         fieldBg[wipe.color],
         wipe.phase === "wipe" && (wipe.dir > 0 ? "deck-wipe-from-right" : "deck-wipe-from-left")
-      )} data-oid="769ca638a3" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-classname-dynamic="true" />);
+      )} />);
 
 
 }

@@ -47,7 +47,7 @@ export default function FollowCircle() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="deck-follow pointer-events-none absolute left-0 top-0 z-20 aspect-square h-[40%] rounded-full bg-background mix-blend-difference" data-oid="99d1d6511c" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" />);
+      className="deck-follow pointer-events-none absolute left-0 top-0 z-20 aspect-square h-[40%] rounded-full bg-background mix-blend-difference" />);
 
 
 }

@@ -224,7 +224,7 @@ export default function DeckLayout() {
 
   return (
     <DeckContext.Provider value={api}>
-      <main className="deck-shell flex h-screen min-h-screen w-full items-center justify-center overflow-hidden bg-foreground" style={deckVars} data-oid="8d63fa295d" data-oid-text-editable="false" data-oid-text-source="element:div|expression:0a629d5fcd3e" data-oid-style-dynamic="*">
+      <main className="deck-shell flex h-screen min-h-screen w-full items-center justify-center overflow-hidden bg-foreground" style={deckVars}>
         <div
           ref={frameRef}
           tabIndex={-1}
@@ -237,7 +237,7 @@ export default function DeckLayout() {
           data-can-prev={index > 0}
           data-can-next={index >= 0 && index < slides.length - 1}
           onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd} data-oid="6e0509b6fe" data-oid-classname-dynamic="true" data-oid-text-editable="false">
+          onTouchEnd={onTouchEnd}>
           
           <Suspense fallback={null}>
             <Outlet />

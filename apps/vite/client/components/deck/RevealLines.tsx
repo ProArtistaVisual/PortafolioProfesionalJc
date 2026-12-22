@@ -49,11 +49,11 @@ export default function RevealLines({ text, className, stagger = 30 }: RevealLin
   }, [words]);
 
   return (
-    <p ref={ref} className={className} data-oid="37daa7dbef" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-classname-dynamic="true">
+    <p ref={ref} className={className}>
       {lines ?
       lines.map((line, i) =>
-      <span key={i} className="deck-mask" data-oid="c93861985b" data-oid-shared="true">
-              <span className="deck-rise" style={{ "--delay": `${120 + i * stagger}ms` } as CSSProperties} data-oid="55426eece8" data-oid-shared="true" data-oid-style-dynamic="--delay">
+      <span key={i} className="deck-mask">
+              <span className="deck-rise" style={{ "--delay": `${120 + i * stagger}ms` } as CSSProperties}>
                 {line}
               </span>
             </span>

@@ -33,9 +33,9 @@ export default function CountUp({ to, duration, delay = 0, pad = 0, decimals = 0
 
   const format = (n: number) => n.toFixed(decimals).padStart(pad, "0");
   return (
-    <span className="tabular-nums" data-oid="9e893274eb" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true">
-      <span aria-hidden="true" data-oid="028d505038" data-oid-callsite-deletable="true" data-oid-callsite-editable="true">{format(value)}</span>
-      <span className="sr-only" data-oid="d0f986993c" data-oid-callsite-deletable="true" data-oid-callsite-editable="true">{format(to)}</span>
+    <span className="tabular-nums">
+      <span aria-hidden="true">{format(value)}</span>
+      <span className="sr-only">{format(to)}</span>
     </span>);
 
 }

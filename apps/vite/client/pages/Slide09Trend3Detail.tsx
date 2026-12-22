@@ -14,7 +14,7 @@ export default function Slide09Trend3Detail() {
       headline={
       <>
           <Retype text={items[month]?.month ?? slide.headline[0]} />
-          <span className="block" data-oid="9b68e7b6cc">{slide.headline[1]}</span>
+          <span className="block">{slide.headline[1]}</span>
         </>
       }
       media={<Timeline items={items} value={month} onChange={setMonth} />} />);

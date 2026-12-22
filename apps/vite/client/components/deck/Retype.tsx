@@ -28,9 +28,9 @@ export default function Retype({ text }: {text: string;}) {
   }, [text, reduced]);
 
   return (
-    <span className="block whitespace-nowrap" data-oid="cf1c91ea79" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-text-editable="false" data-oid-text-source="expression:991abd1fe412|element:span">
+    <span className="block whitespace-nowrap">
       {shown || " "}
-      <span aria-hidden="true" className="deck-caret" data-oid="ce9299135c">_</span>
+      <span aria-hidden="true" className="deck-caret">_</span>
     </span>);
 
 }

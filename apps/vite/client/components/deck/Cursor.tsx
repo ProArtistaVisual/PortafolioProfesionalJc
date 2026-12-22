@@ -64,21 +64,21 @@ export default function Cursor() {
       style={{
         transition: "transform var(--dur-cursor) var(--ease-spring), opacity var(--dur-cursor) linear",
         opacity: visible ? 1 : 0
-      }} data-oid="d2652040b1" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-style-dynamic="opacity">
+      }}>
       
       <div
         data-mode={mode}
-        className="deck-cursor-dot absolute -left-[36px] -top-[36px] flex h-[72px] w-[72px] items-center justify-center rounded-full bg-background" data-oid="98482172aa">
+        className="deck-cursor-dot absolute -left-[36px] -top-[36px] flex h-[72px] w-[72px] items-center justify-center rounded-full bg-background">
         
-        <span className="deck-cursor-label deck-cursor-open absolute text-[12px] font-medium tracking-[0.06em] text-foreground" data-oid="aae2c2ec1d">OPEN</span>
-        <span className="deck-cursor-label deck-cursor-prev absolute text-[22px] font-medium leading-none text-foreground" data-oid="41ae162b77">←</span>
-        <span className="deck-cursor-label deck-cursor-next absolute text-[22px] font-medium leading-none text-foreground" data-oid="20b12cdf2e">→</span>
-        <span className="deck-cursor-label deck-cursor-drag absolute text-[28px] font-medium leading-none text-foreground" data-oid="5c3de88f88">‹ ›</span>
+        <span className="deck-cursor-label deck-cursor-open absolute text-[12px] font-medium tracking-[0.06em] text-foreground">OPEN</span>
+        <span className="deck-cursor-label deck-cursor-prev absolute text-[22px] font-medium leading-none text-foreground">←</span>
+        <span className="deck-cursor-label deck-cursor-next absolute text-[22px] font-medium leading-none text-foreground">→</span>
+        <span className="deck-cursor-label deck-cursor-drag absolute text-[28px] font-medium leading-none text-foreground">‹ ›</span>
       </div>
       <div
         data-mode={mode}
         className="deck-cursor-bar absolute -left-[1px] w-[2px] bg-background"
-        style={{ height: `${line}px`, top: `${-line / 2}px` }} data-oid="a4a06584f6" data-oid-style-dynamic="height,top" />
+        style={{ height: `${line}px`, top: `${-line / 2}px` }} />
       
     </div>);
 
