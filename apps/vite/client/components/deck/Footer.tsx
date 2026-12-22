@@ -19,22 +19,21 @@ export default function Footer() {
 
   if (current?.template === "cover") {
     return (
-      <div className="absolute inset-x-0 bottom-[var(--deck-margin)] z-20 text-[9px] font-medium uppercase leading-[1.15] tracking-[0.06em] max-md:flex max-md:flex-col max-md:items-start max-md:gap-[6px] max-md:px-[var(--deck-margin)] max-md:text-[11px]">
-        <p className="absolute bottom-0 left-[var(--deck-margin)] max-md:static bg-foreground px-[6px] py-[4px] text-background">
-          {deck.title}
-          <br />
-          {deck.audience}
-        </p>
-        <p className="absolute bottom-0 left-[33.5%] max-md:static bg-foreground px-[6px] py-[4px] text-background">
-          {deck.dateIntro}
-          <br />
-          <time dateTime="2026-09-23">{deck.date}</time>
-        </p>
-        <p className="absolute bottom-0 left-[62.5%] max-md:static bg-foreground px-[6px] py-[4px] text-background">
-          {deck.presenterIntro}
-          <br />
-          {deck.presenter}
-        </p>
+      <div className="absolute inset-x-0 bottom-0 z-20 grid grid-cols-3 gap-x-[2.4cqw] bg-foreground px-[var(--deck-margin)] pb-[1.8cqw] pt-[1.4cqw] pr-[calc(var(--deck-margin)+48px)] text-background max-md:grid-cols-1 max-md:gap-y-[12px] max-md:pb-[20px] max-md:pt-[16px]">
+        <div className="border-t-2 border-secondary pt-[10px]">
+          <p className="text-[11px] font-medium uppercase leading-[1.15] tracking-[0.06em] text-secondary">{deck.audience}</p>
+          <p className="mt-[6px] text-[20px] font-black uppercase leading-[1] tracking-[-0.01em] max-md:text-[16px]">{deck.title}</p>
+        </div>
+        <div className="border-t-2 border-secondary pt-[10px]">
+          <p className="text-[11px] font-medium uppercase leading-[1.15] tracking-[0.06em] text-secondary">{deck.dateIntro}</p>
+          <p className="mt-[6px] text-[20px] font-black uppercase leading-[1] tracking-[-0.01em] max-md:text-[16px]">
+            <time dateTime="2026-09-23">{deck.date}</time>
+          </p>
+        </div>
+        <div className="border-t-2 border-secondary pt-[10px]">
+          <p className="text-[11px] font-medium uppercase leading-[1.15] tracking-[0.06em] text-secondary">{deck.presenterIntro}</p>
+          <p className="mt-[6px] text-[20px] font-black uppercase leading-[1] tracking-[-0.01em] max-md:text-[16px]">{deck.presenter}</p>
+        </div>
       </div>);
 
   }
