@@ -37,17 +37,17 @@ export default function TematicaSocialSlide({ slide }: {slide: Slide;}) {
 
       <div className="mt-[1.6cqw] grid min-h-0 flex-1 grid-cols-12 gap-x-[2cqw] max-md:mt-[24px] max-md:flex max-md:flex-none max-md:flex-col max-md:gap-y-[28px]">
         {/* Words — each line on its own parallax depth */}
-        <ul aria-label="Temas" className="col-span-5 flex min-h-0 flex-col justify-center gap-[0.6cqw] border-t-[3px] border-foreground pt-[1cqw] max-md:gap-[8px] max-md:pt-[12px]">
-          <li className="deck-display uppercase will-change-transform text-foreground" style={{ ...layerStyle(-10), fontSize: "max(7cqw, 44px)" }}>
+        <ul aria-label="Temas" className="relative z-10 col-span-5 flex min-h-0 flex-col justify-center gap-[0.6cqw] border-t-[3px] border-foreground pt-[1cqw] max-md:gap-[8px] max-md:pt-[12px]">
+          <li className="deck-display uppercase self-start bg-background px-[0.8cqw] pt-[0.6cqw] pb-[0.3cqw] will-change-transform text-foreground" style={{ ...layerStyle(-10), fontSize: "max(7cqw, 44px)" }}>
             Guerra
           </li>
-          <li className="deck-display uppercase ml-[3cqw] will-change-transform text-foreground" style={{ ...layerStyle(6), fontSize: "max(5.2cqw, 34px)" }}>
+          <li className="deck-display uppercase ml-[3cqw] self-start bg-background px-[0.8cqw] pt-[0.6cqw] pb-[0.3cqw] will-change-transform text-foreground" style={{ ...layerStyle(6), fontSize: "max(5.2cqw, 34px)" }}>
             Injusticia
           </li>
-          <li className="deck-display uppercase ml-[14cqw] will-change-transform text-primary max-md:ml-[30%]" style={{ ...layerStyle(-15), fontSize: "max(9cqw, 56px)" }}>
+          <li className="deck-display uppercase ml-[14cqw] self-start bg-background px-[0.8cqw] pt-[0.6cqw] pb-[0.3cqw] will-change-transform text-primary max-md:ml-[30%]" style={{ ...layerStyle(-15), fontSize: "max(9cqw, 56px)" }}>
             Paz
           </li>
-          <li className="deck-display uppercase will-change-transform text-foreground" style={{ ...layerStyle(9), fontSize: "max(4.6cqw, 30px)" }}>
+          <li className="deck-display uppercase self-start bg-background px-[0.8cqw] pt-[0.6cqw] pb-[0.3cqw] will-change-transform text-foreground" style={{ ...layerStyle(9), fontSize: "max(4.6cqw, 30px)" }}>
             Desplazados
           </li>
           <li className="deck-display uppercase self-start bg-secondary px-[0.8cqw] pt-[0.6cqw] pb-[0.3cqw] will-change-transform text-foreground" style={{ ...layerStyle(-5), fontSize: "max(4.4cqw, 28px)" }}>
