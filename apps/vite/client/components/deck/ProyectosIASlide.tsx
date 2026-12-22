@@ -124,7 +124,7 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
 
       <div className="mt-[1.6cqw] grid min-h-0 flex-1 grid-cols-12 grid-rows-2 gap-x-[1.4cqw] gap-y-[1.2cqw] max-md:mt-[20px] max-md:flex max-md:flex-none max-md:flex-col max-md:gap-y-[24px]">
         {/* 01 — Events */}
-        <div className="col-span-5 flex min-h-0 flex-col">
+        <div className="col-span-4 flex min-h-0 flex-col">
           <h2 className="border-t-[3px] border-secondary pt-[8px] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">
             01 — Ingeniería industrial para eventos
           </h2>
@@ -141,11 +141,12 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
         </div>
 
         {/* 02 — Branding */}
-        <div className="col-span-2 flex min-h-0 flex-col">
+        <div className="col-span-3 flex min-h-0 flex-col">
           <h2 className="border-t-[3px] border-secondary pt-[8px] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">
             02 — Branding
           </h2>
-          <figure className="group relative mt-[0.8cqw] min-h-0 flex-1 overflow-hidden bg-background max-md:mt-[8px] max-md:h-[320px] max-md:flex-none">
+          <div className="mt-[0.8cqw] grid min-h-0 flex-1 grid-cols-2 gap-[0.6cqw] max-md:mt-[8px] max-md:h-[320px] max-md:flex-none max-md:gap-[4px]">
+          <figure className="group relative min-h-0 overflow-hidden bg-background">
             <div className="pointer-events-none absolute inset-[-20px] will-change-transform" style={layerStyle(18)}>
               {g[1] &&
               <img src={g[1].src} alt={g[1].alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
@@ -155,6 +156,17 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
               {g[1]?.caption}
             </figcaption>
           </figure>
+          <figure className="group relative min-h-0 overflow-hidden bg-background">
+            <div className="pointer-events-none absolute inset-[-20px] will-change-transform" style={layerStyle(14)}>
+              {g[18] &&
+              <img src={g[18].src} alt={g[18].alt} onError={fallback} className="h-full w-full object-cover object-[50%_60%] transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
+              }
+            </div>
+            <figcaption className="absolute bottom-0 left-0 z-10 border-t-[3px] border-secondary bg-foreground px-[10px] py-[6px] text-[13px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background">
+              {g[18]?.caption}
+            </figcaption>
+          </figure>
+          </div>
         </div>
 
         {/* 03 — Photography */}
