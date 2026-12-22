@@ -65,21 +65,21 @@ export default function Timeline({ items, value, onChange }: TimelineProps) {
           {item.quarter} 2027 — salida {value + 1} de {n}
         </p>
         <div key={value}>
-          <h2 className="deck-display mt-[1.6cqw]" style={{ fontSize: "6.4cqw" }}>
+          <h2 className="deck-display mt-[1.6cqw]" style={{ fontSize: "max(6.4cqw, 28px)" }}>
             <span className="deck-mask">
               <span className="deck-rise" style={{ "--dur": "260ms" } as CSSProperties}>
                 {item.title}
               </span>
             </span>
           </h2>
-          <p className="mt-[1.6cqw] max-w-[40ch] text-[22px] font-normal leading-[1.4]">{item.copy}</p>
+          <p className="mt-[1.6cqw] max-w-[40ch] text-[22px] font-normal leading-[1.4] max-md:text-[16px]">{item.copy}</p>
         </div>
       </div>
 
       <div
         ref={trackRef}
         data-cursor="link"
-        className="relative mt-[1.6cqw] h-[8cqw] touch-none select-none"
+        className="relative mt-[1.6cqw] h-[8cqw] touch-none select-none max-md:mt-[28px] max-md:h-[40px]"
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -90,7 +90,7 @@ export default function Timeline({ items, value, onChange }: TimelineProps) {
           <li
             key={it.month}
             data-active={i === value}
-            className="flex items-end border-l-2 border-foreground pb-[0.5cqw] pl-[0.5cqw] text-[12px] font-medium uppercase leading-[1.15] tracking-[0.06em] text-foreground transition-colors duration-200 data-[active=true]:bg-foreground data-[active=true]:text-background">
+            className="flex items-end border-l-2 border-foreground pb-[0.5cqw] pl-[0.5cqw] text-[12px] max-md:pl-[2px] max-md:text-[10px] max-md:tracking-[0] font-medium uppercase leading-[1.15] tracking-[0.06em] text-foreground transition-colors duration-200 data-[active=true]:bg-foreground data-[active=true]:text-background">
             
               {it.short}
             </li>

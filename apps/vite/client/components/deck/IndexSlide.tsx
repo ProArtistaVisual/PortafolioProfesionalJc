@@ -19,7 +19,11 @@ export default function IndexSlide({ slide }: {slide: Slide;}) {
   const size = useFitText(
     rootRef,
     textRef,
-    (w, h) => ({ width: w * (slide.image ? 0.6 : 0.92) * (1 - 0.337), height: h - w * 0.08 - 40 }),
+    (w, h) =>
+    w < 768 ?
+    // Phones: photo hidden, number column narrowed so the labels get the width.
+    { width: w * 0.92 * (1 - 0.18), height: h - w * 0.08 - 96 } :
+    { width: w * (slide.image ? 0.6 : 0.92) * (1 - 0.337), height: h - w * 0.08 - 40 },
     slide.id
   );
 
@@ -47,7 +51,7 @@ export default function IndexSlide({ slide }: {slide: Slide;}) {
     <section ref={rootRef} className="absolute inset-0 px-[var(--deck-margin)] pt-[var(--deck-margin)]">
       <h1 className="sr-only">Contenido</h1>
       {slide.image &&
-      <figure className="absolute bottom-[var(--deck-margin)] right-[var(--deck-margin)] top-[var(--deck-margin)] w-[30%] overflow-hidden bg-foreground">
+      <figure className="absolute bottom-[var(--deck-margin)] right-[var(--deck-margin)] top-[var(--deck-margin)] w-[30%] overflow-hidden bg-foreground max-md:hidden">
           <img
           src={slide.image.src}
           alt={slide.image.alt}
@@ -60,7 +64,7 @@ export default function IndexSlide({ slide }: {slide: Slide;}) {
           </figcaption>
         </figure>
       }
-      <nav aria-label="Contenido" className={slide.image ? "relative w-[64%]" : "relative"}>
+      <nav aria-label="Contenido" className={slide.image ? "relative w-[64%] max-md:w-full" : "relative"}>
         <ol ref={textRef} className="deck-display" style={{ fontSize: size ? `${size}px` : "8cqw" }}>
           {rows.map((row, i) =>
           <li key={row.id}>
@@ -80,7 +84,7 @@ export default function IndexSlide({ slide }: {slide: Slide;}) {
                 aria-hidden="true"
                 className="absolute inset-y-0 -left-[var(--deck-margin)] -right-[var(--deck-margin)] origin-left scale-x-0 bg-foreground transition-transform duration-[220ms] ease-[var(--ease-out)] group-hover:scale-x-100 group-focus-visible:scale-x-100" />
               
-                <span className="relative w-[33.7%] shrink-0 transition-[transform,color] duration-[220ms] ease-[var(--ease-out)] group-hover:translate-x-[24px] group-hover:text-background group-focus-visible:translate-x-[24px] group-focus-visible:text-background">
+                <span className="relative w-[33.7%] max-md:w-[18%] shrink-0 transition-[transform,color] duration-[220ms] ease-[var(--ease-out)] group-hover:translate-x-[24px] group-hover:text-background group-focus-visible:translate-x-[24px] group-focus-visible:text-background">
                   <CountUp to={parseInt(row.number, 10)} duration={400} delay={i * 40} pad={2} />
                 </span>
                 <span className="deck-mask-x relative">

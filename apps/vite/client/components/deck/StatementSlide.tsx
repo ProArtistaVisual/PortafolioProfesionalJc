@@ -11,14 +11,18 @@ export default function StatementSlide({ slide }: {slide: Slide;}) {
   const size = useFitText(
     rootRef,
     textRef,
-    (w, h) => ({ width: w * (slide.image ? 0.6 : 0.92), height: h - w * 0.08 - 36 }),
+    (w, h) =>
+    w < 768 ?
+    // Phones: headline spans the full width above the photo, which drops to the lower part of the screen.
+    { width: w * 0.92, height: slide.image ? h * 0.42 : h - w * 0.08 - 96 } :
+    { width: w * (slide.image ? 0.6 : 0.92), height: h - w * 0.08 - 36 },
     slide.id
   );
 
   return (
     <section
       ref={rootRef}
-      className="absolute inset-0 flex items-center"
+      className="absolute inset-0 flex items-center max-md:items-start max-md:pt-[calc(var(--deck-margin)*3)]"
       style={{ "--slide-accent": colorVar[slide.accent] } as CSSProperties}>
       
       <h1
@@ -44,7 +48,7 @@ export default function StatementSlide({ slide }: {slide: Slide;}) {
         )}
       </h1>
       {slide.image &&
-      <figure className="absolute bottom-[var(--deck-margin)] right-[var(--deck-margin)] top-[var(--deck-margin)] w-[30%] overflow-hidden bg-foreground">
+      <figure className="absolute bottom-[var(--deck-margin)] right-[var(--deck-margin)] top-[var(--deck-margin)] w-[30%] overflow-hidden bg-foreground max-md:bottom-[calc(var(--deck-margin)+64px)] max-md:left-[var(--deck-margin)] max-md:top-auto max-md:h-[36%] max-md:w-auto">
           <img
           src={slide.image.src}
           alt={slide.image.alt}
@@ -52,7 +56,7 @@ export default function StatementSlide({ slide }: {slide: Slide;}) {
           onError={(event) => {
             event.currentTarget.hidden = true;
           }} />
-          <figcaption className="absolute bottom-0 left-0 bg-foreground px-[0.8cqw] py-[0.4cqw] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background">
+          <figcaption className="absolute bottom-0 left-0 bg-foreground px-[0.8cqw] py-[0.4cqw] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background max-md:px-[6px] max-md:py-[3px] max-md:text-[12px]">
             {slide.image.caption}
           </figcaption>
         </figure>

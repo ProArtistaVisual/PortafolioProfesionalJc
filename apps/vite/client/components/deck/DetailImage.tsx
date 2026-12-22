@@ -33,7 +33,7 @@ export default function DetailImage({ image }: {image: SlideImage;}) {
             event.currentTarget.hidden = true;
           }} />
         
-        <span className="absolute inset-x-0 bottom-0 block translate-y-full bg-foreground px-[1.2cqw] py-[0.9cqw] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0 group-focus-visible:translate-y-0">
+        <span className="absolute inset-x-0 bottom-0 block translate-y-full bg-foreground px-[1.2cqw] py-[0.9cqw] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0 group-focus-visible:translate-y-0 max-md:translate-y-0 max-md:px-[8px] max-md:py-[6px] max-md:text-[12px]">
           {image.caption}
         </span>
       </button>

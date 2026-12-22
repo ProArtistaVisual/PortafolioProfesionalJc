@@ -26,16 +26,16 @@ export default function Overview() {
   };
 
   return (
-    <section ref={sectionRef} className="absolute inset-0 overflow-hidden p-[var(--deck-margin)] text-foreground">
-      <div className="flex items-baseline justify-between">
-        <h1 className="deck-display" style={{ fontSize: "5cqw" }}>Vista general</h1>
+    <section ref={sectionRef} className="absolute inset-0 overflow-hidden p-[var(--deck-margin)] text-foreground max-md:overflow-y-auto max-md:pb-[96px]">
+      <div className="flex items-baseline justify-between max-md:flex-col max-md:gap-[8px]">
+        <h1 className="deck-display" style={{ fontSize: "max(5cqw, 34px)" }}>Vista general</h1>
         <p className="text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">
           {slides.length} diapositivas — Esc para volver
         </p>
       </div>
       <ol
         ref={gridRef}
-        className="mt-[2.4cqw] grid grid-cols-5 gap-x-[1.4cqw] gap-y-[2cqw]"
+        className="mt-[2.4cqw] grid grid-cols-5 gap-x-[1.4cqw] gap-y-[2cqw] max-md:mt-[16px] max-md:grid-cols-2 max-md:gap-x-[10px] max-md:gap-y-[16px]"
         style={{
           transformOrigin: zoom?.origin,
           transform: zoom ? `scale(${zoom.scale})` : undefined,

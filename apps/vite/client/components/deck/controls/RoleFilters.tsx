@@ -27,11 +27,11 @@ export default function RoleFilters({ roles }: {roles: RoleCopy[];}) {
 
   const phaseClass = phase === "out" ? "deck-role-out" : phase === "in" ? "deck-role-in" : "";
   const buttonClass =
-  "-ml-[2px] border-2 border-foreground bg-background px-[1cqw] py-[0.5cqw] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-foreground transition-colors duration-200 first:ml-0 hover:bg-secondary aria-pressed:bg-foreground aria-pressed:text-background";
+  "-ml-[2px] border-2 border-foreground bg-background px-[1cqw] py-[0.5cqw] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-foreground transition-colors duration-200 first:ml-0 hover:bg-secondary aria-pressed:bg-foreground aria-pressed:text-background max-md:px-[10px] max-md:py-[8px] max-md:text-[12px]";
 
   return (
     <div className="mt-[1.8cqw]">
-      <div role="group" aria-label="Ver por rol" className="flex">
+      <div role="group" aria-label="Ver por rol" className="flex max-md:flex-wrap">
         <button type="button" aria-pressed={active === 0} onClick={() => select(0)} className={buttonClass}>
           {roles[0]?.role}
         </button>
@@ -45,7 +45,7 @@ export default function RoleFilters({ roles }: {roles: RoleCopy[];}) {
       <div className="mt-[1.4cqw] overflow-hidden" aria-live="polite">
         <p
           key={shown}
-          className={`max-w-[52ch] text-[20px] font-normal leading-[1.4] ${phaseClass}`}
+          className={`max-w-[52ch] text-[20px] font-normal leading-[1.4] max-md:text-[16px] ${phaseClass}`}
           onAnimationEnd={() => phase === "in" && setPhase("idle")}>
           
           {roles[shown]?.copy}

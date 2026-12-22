@@ -13,14 +13,14 @@ interface DetailSlideProps {
 /** White field. Trend name upper left, copy in the left third, media in the right two thirds. */
 export default function DetailSlide({ slide, media, headline, body }: DetailSlideProps) {
   return (
-    <section className="absolute inset-0 grid grid-cols-3 gap-x-[2.4cqw] p-[var(--deck-margin)] text-foreground" data-oid="b0d1cbd4d4" data-oid-component-root="true" data-oid-callsite-deletable="true" data-oid-callsite-single="true" data-oid-callsite-editable="true">
-      <div className="flex min-h-0 flex-col pb-[3cqw]" data-oid="667b03825d" data-oid-callsite-deletable="true" data-oid-callsite-editable="true" data-oid-text-editable="false" data-oid-text-source="element:p|element:h1|expression:0227aa626c76|expression:d85168cb8044">
-        <p className="text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]" data-oid="77c704b183" data-oid-callsite-deletable="true" data-oid-callsite-editable="true">{slide.trendLabel}</p>
-        <h1 className="deck-display mt-[2.2cqw]" style={{ fontSize: "4.6cqw" }} data-oid="0c228a65b2" data-oid-callsite-deletable="true" data-oid-callsite-editable="true">
+    <section className="absolute inset-0 grid grid-cols-3 gap-x-[2.4cqw] p-[var(--deck-margin)] text-foreground max-md:flex max-md:flex-col max-md:gap-y-[16px] max-md:pb-[calc(var(--deck-margin)+64px)]">
+      <div className="flex min-h-0 flex-col pb-[3cqw] max-md:shrink-0 max-md:pb-0">
+        <p className="text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">{slide.trendLabel}</p>
+        <h1 className="deck-display mt-[2.2cqw]" style={{ fontSize: "max(4.6cqw, 34px)" }}>
           {headline ??
           slide.headline.map((line, i) =>
-          <span key={i} className="deck-mask" data-oid="51870cb21a" data-oid-shared="true">
-                <span className="deck-rise whitespace-nowrap" style={{ "--delay": `${i * 70}ms` } as CSSProperties} data-oid="976d7b0115" data-oid-shared="true" data-oid-style-dynamic="--delay">
+          <span key={i} className="deck-mask">
+                <span className="deck-rise whitespace-nowrap" style={{ "--delay": `${i * 70}ms` } as CSSProperties}>
                   {line}
                 </span>
               </span>
@@ -29,12 +29,12 @@ export default function DetailSlide({ slide, media, headline, body }: DetailSlid
         {body ??
         <RevealLines
           text={slide.body ?? ""}
-          className="mt-[1.8cqw] max-w-[52ch] text-[20px] font-normal leading-[1.4]" />
+          className="mt-[1.8cqw] max-w-[52ch] text-[20px] font-normal leading-[1.4] max-md:mt-[12px] max-md:text-[16px]" />
 
         }
         {slide.stat && <Stat stat={slide.stat} />}
       </div>
-      <div className="relative col-span-2 min-h-0" data-oid="fb0e6925dd" data-oid-callsite-deletable="true" data-oid-callsite-editable="true">{media}</div>
+      <div className="relative col-span-2 min-h-0 max-md:min-h-[200px] max-md:flex-1">{media}</div>
     </section>);
 
 }

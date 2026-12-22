@@ -19,18 +19,18 @@ export default function Footer() {
 
   if (current?.template === "cover") {
     return (
-      <div className="absolute inset-x-0 bottom-[var(--deck-margin)] z-20 text-[9px] font-medium uppercase leading-[1.15] tracking-[0.06em]">
-        <p className="absolute bottom-0 left-[var(--deck-margin)] bg-foreground px-[6px] py-[4px] text-background">
+      <div className="absolute inset-x-0 bottom-[var(--deck-margin)] z-20 text-[9px] font-medium uppercase leading-[1.15] tracking-[0.06em] max-md:flex max-md:flex-col max-md:items-start max-md:gap-[6px] max-md:px-[var(--deck-margin)] max-md:text-[11px]">
+        <p className="absolute bottom-0 left-[var(--deck-margin)] max-md:static bg-foreground px-[6px] py-[4px] text-background">
           {deck.title}
           <br />
           {deck.audience}
         </p>
-        <p className="absolute bottom-0 left-[33.5%] bg-foreground px-[6px] py-[4px] text-background">
+        <p className="absolute bottom-0 left-[33.5%] max-md:static bg-foreground px-[6px] py-[4px] text-background">
           {deck.dateIntro}
           <br />
           <time dateTime="2026-09-23">{deck.date}</time>
         </p>
-        <p className="absolute bottom-0 left-[62.5%] bg-foreground px-[6px] py-[4px] text-background">
+        <p className="absolute bottom-0 left-[62.5%] max-md:static bg-foreground px-[6px] py-[4px] text-background">
           {deck.presenterIntro}
           <br />
           {deck.presenter}
@@ -41,7 +41,7 @@ export default function Footer() {
 
   return (
     <div
-      className="absolute bottom-[var(--deck-margin)] left-[var(--deck-margin)] z-20 text-[9px] font-medium uppercase leading-[1.15] tracking-[0.06em]"
+      className="absolute bottom-[var(--deck-margin)] left-[var(--deck-margin)] z-20 text-[9px] font-medium uppercase leading-[1.15] tracking-[0.06em] max-md:right-[calc(var(--deck-margin)+36px)] max-md:text-[11px]"
       onMouseEnter={show}
       onMouseLeave={hide}
       onFocus={show}
@@ -53,7 +53,7 @@ export default function Footer() {
           aria-expanded={open}
           aria-controls="deck-ticks"
           onClick={() => setOpen((o) => !o)}
-          className="text-[9px] font-medium uppercase leading-[1.15] tracking-[0.06em]">
+          className="text-[9px] font-medium uppercase leading-[1.15] tracking-[0.06em] max-md:text-[11px]">
           
           {isOverview ? "Vista general" : `Página ${current?.number ?? "—"}`}
         </button>

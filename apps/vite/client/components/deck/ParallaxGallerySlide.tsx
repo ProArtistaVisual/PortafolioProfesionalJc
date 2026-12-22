@@ -27,7 +27,7 @@ function ParallaxPhoto({ image, index }: {image?: SlideImage;index: number;}) {
           onError={(event) => {
             event.currentTarget.hidden = true;
           }} />
-        <figcaption className="absolute bottom-0 left-0 bg-foreground px-[0.8cqw] py-[0.4cqw] text-[12px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background">
+        <figcaption className="absolute bottom-0 left-0 bg-foreground px-[0.8cqw] py-[0.4cqw] text-[12px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background max-md:px-[4px] max-md:py-[2px] max-md:text-[10px]">
           {image.caption}
         </figcaption>
       </figure>
@@ -58,11 +58,11 @@ export default function ParallaxGallerySlide({ slide }: {slide: Slide;}) {
       ref={ref}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className="absolute inset-0 flex flex-col p-[var(--deck-margin)] pb-[calc(var(--deck-margin)+48px)]">
-      <div className="flex items-end justify-between gap-[2.4cqw]">
+      className="absolute inset-0 flex flex-col p-[var(--deck-margin)] pb-[calc(var(--deck-margin)+48px)] max-md:pb-[calc(var(--deck-margin)+64px)]">
+      <div className="flex items-end justify-between gap-[2.4cqw] max-md:flex-col max-md:items-start max-md:gap-[12px]">
         <div>
           <p className="text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">{slide.trendLabel}</p>
-          <h1 className="deck-display mt-[1.4cqw]" style={{ fontSize: "5.4cqw" }}>
+          <h1 className="deck-display mt-[1.4cqw]" style={{ fontSize: "max(5.4cqw, 30px)" }}>
             {slide.headline.map((line, i) =>
             <span key={i} className="deck-mask">
                 <span className="deck-rise whitespace-nowrap" style={{ "--delay": `${i * 70}ms` } as CSSProperties}>
@@ -72,9 +72,9 @@ export default function ParallaxGallerySlide({ slide }: {slide: Slide;}) {
             )}
           </h1>
         </div>
-        <p className="max-w-[40ch] text-[20px] font-normal leading-[1.4]">{slide.body}</p>
+        <p className="max-w-[40ch] text-[20px] font-normal leading-[1.4] max-md:text-[16px]">{slide.body}</p>
       </div>
-      <div className="mt-[2.4cqw] flex min-h-0 flex-1 items-start gap-[1.2cqw]">
+      <div className="mt-[2.4cqw] flex min-h-0 flex-1 items-start gap-[1.2cqw] max-md:mt-[16px] max-md:grid max-md:grid-cols-3 max-md:content-start max-md:gap-[6px]">
         <ParallaxPhoto image={g[0]} index={0} />
         <ParallaxPhoto image={g[1]} index={1} />
         <ParallaxPhoto image={g[2]} index={2} />

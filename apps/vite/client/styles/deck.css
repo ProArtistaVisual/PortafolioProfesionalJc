@@ -11,6 +11,13 @@
   container-type: size;
   overflow: hidden;
 }
+/* Phones in portrait: fill the screen instead of letterboxing a tiny 16:9 strip. */
+@media (max-width: 767px) {
+  .deck-frame {
+    width: 100vw;
+    height: 100dvh;
+  }
+}
 .deck-frame:focus-visible {
   outline: none;
 }
