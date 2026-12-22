@@ -118,6 +118,14 @@ export default function CoverSlide({ slide }: {slide: Slide;}) {
           })}
         </span>
       </h1>
+      <div className="absolute bottom-[calc(var(--deck-margin)+56px)] left-[calc(1.1cqw+var(--deck-margin))] z-20 flex flex-col items-start gap-[6px]">
+        <p className="bg-secondary px-[12px] pt-[8px] pb-[4px] text-[max(2.6cqw,28px)] font-black uppercase leading-[0.85] tracking-[-0.03em] text-foreground">JULIO CESAR M</p>
+        <p className="bg-foreground px-[12px] py-[6px] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.06em] text-secondary">Artista visual</p>
+        <p className="bg-foreground px-[12px] py-[6px] text-[14px] font-medium leading-[1.2] tracking-[0.02em] text-background">
+          Trabajos — escribir a{" "}
+          <a href="mailto:julio.cesarochoa@yahoo.com.co" className="font-black text-secondary underline underline-offset-[3px] hover:text-primary">julio.cesarochoa@yahoo.com.co</a>
+        </p>
+      </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 border-secondary" style={{ borderWidth: "1.1cqw" }} />
     </section>);
 

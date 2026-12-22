@@ -128,10 +128,10 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
           <h2 className="border-t-[3px] border-secondary pt-[8px] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">
             01 — Ingeniería industrial para eventos
           </h2>
-          <figure className="group relative mt-[0.8cqw] min-h-0 flex-1 overflow-hidden bg-background max-md:mt-[8px] max-md:h-[240px] max-md:flex-none">
-            <div className="pointer-events-none absolute inset-[-20px] will-change-transform" style={layerStyle(12)}>
+          <figure className="group relative mt-[0.8cqw] min-h-0 flex-1 overflow-hidden bg-foreground max-md:mt-[8px] max-md:h-[240px] max-md:flex-none">
+            <div className="pointer-events-none absolute inset-[6px] will-change-transform" style={layerStyle(12)}>
               {g[0] &&
-              <img src={g[0].src} alt={g[0].alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
+              <img src={g[0].src} alt={g[0].alt} onError={fallback} className="h-full w-full object-contain object-center transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
               }
             </div>
             <figcaption className="absolute bottom-0 left-0 z-10 border-t-[3px] border-secondary bg-foreground px-[10px] py-[6px] text-[13px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background">
@@ -183,9 +183,9 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
             <figure
               key={img.src}
               title={img.caption}
-              className={`group relative min-h-0 overflow-hidden bg-background ${index === 0 ? "row-span-2" : ""}`}>
-                <div className="pointer-events-none absolute inset-[-18px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[index] ?? 10)}>
-                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
+              className={`group relative min-h-0 overflow-hidden bg-foreground ${index === 0 ? "row-span-2" : ""}`}>
+                <div className="pointer-events-none absolute inset-[6px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[index] ?? 10)}>
+                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-contain object-center transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
                 </div>
                 <figcaption className="absolute inset-x-0 bottom-0 z-10 translate-y-full border-t-[3px] border-secondary bg-foreground px-[8px] py-[5px] text-[12px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
                   {img.caption}
@@ -205,9 +205,9 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
             <figure
               key={img.src}
               title={img.caption}
-              className={`group relative min-h-0 overflow-hidden bg-background ${FASHION_TILE[index] ?? ""}`}>
-                <div className="pointer-events-none absolute inset-[-18px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[(index + 2) % MOSAIC_DEPTH.length])}>
-                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover object-top transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
+              className={`group relative min-h-0 overflow-hidden bg-foreground ${FASHION_TILE[index] ?? ""}`}>
+                <div className="pointer-events-none absolute inset-[6px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[(index + 2) % MOSAIC_DEPTH.length])}>
+                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-contain object-center transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
                 </div>
                 <figcaption className="absolute inset-x-0 bottom-0 z-10 translate-y-full border-t-[3px] border-secondary bg-foreground px-[8px] py-[5px] text-[12px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
                   {img.caption}
@@ -227,9 +227,9 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
             <figure
               key={img.src}
               title={img.caption}
-              className={`group relative min-h-0 overflow-hidden bg-background ${CHARACTER_TILE[index] ?? ""}`}>
-                <div className="pointer-events-none absolute inset-[-18px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[(index + 4) % MOSAIC_DEPTH.length])}>
-                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover object-top transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
+              className={`group relative min-h-0 overflow-hidden bg-foreground ${CHARACTER_TILE[index] ?? ""}`}>
+                <div className="pointer-events-none absolute inset-[6px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[(index + 4) % MOSAIC_DEPTH.length])}>
+                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-contain object-center transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
                 </div>
                 <figcaption className="absolute inset-x-0 bottom-0 z-10 translate-y-full border-t-[3px] border-secondary bg-foreground px-[8px] py-[5px] text-[12px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
                   {img.caption}
