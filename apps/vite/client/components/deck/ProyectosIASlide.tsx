@@ -1,5 +1,83 @@
-import type { CSSProperties, SyntheticEvent } from "react";
+import { useEffect, useRef, type CSSProperties, type SyntheticEvent } from "react";
 import type { Slide } from "../../data/slides";
+
+/** Per-photo depth in px for the mosaic (varied so layers separate). */
+const MOSAIC_DEPTH = [16, 10, 14, 8, 12, 9, 13];
+
+/** Shared transform: reads --px / --py (−1…1) set on the section, scaled by each layer's --depth. */
+const layerStyle = (depth: number): CSSProperties =>
+({
+  "--depth": depth,
+  transform:
+  "translate3d(calc(var(--px, 0) * var(--depth) * -1px), calc(var(--py, 0) * var(--depth) * -1px), 0)"
+} as CSSProperties);
+
+/**
+ * Pointer + scroll parallax. One rAF loop lerps two numbers and writes them as CSS
+ * variables on the section; the browser composites every layer's transform on the GPU.
+ * No React re-renders, passive listeners, loop sleeps when settled, honours reduced motion.
+ */
+function useParallax() {
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const target = { x: 0, y: 0, s: 0 };
+    const current = { x: 0, y: 0 };
+    let frame = 0;
+
+    const tick = () => {
+      const ty = Math.max(-1, Math.min(1, target.y * 0.7 + target.s * 0.7));
+      current.x += (target.x - current.x) * 0.08;
+      current.y += (ty - current.y) * 0.08;
+      el.style.setProperty("--px", current.x.toFixed(4));
+      el.style.setProperty("--py", current.y.toFixed(4));
+      if (Math.abs(target.x - current.x) > 0.001 || Math.abs(ty - current.y) > 0.001) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        frame = 0;
+      }
+    };
+    const wake = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+
+    const onPointer = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const r = el.getBoundingClientRect();
+      target.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      target.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      wake();
+    };
+    const onLeave = () => {
+      target.x = 0;
+      target.y = 0;
+      wake();
+    };
+    const onScroll = () => {
+      const max = el.scrollHeight - el.clientHeight;
+      target.s = max > 0 ? (el.scrollTop / max) * 2 - 1 : 0;
+      wake();
+    };
+
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    el.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onPointer);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      el.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  return ref;
+}
 
 /**
  * Plum field. Header row, then three disciplines side by side:
@@ -8,12 +86,13 @@ import type { Slide } from "../../data/slides";
  */
 export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
   const g = slide.gallery ?? [];
+  const sectionRef = useParallax();
   const fallback = (event: SyntheticEvent<HTMLImageElement>) => {
     event.currentTarget.hidden = true;
   };
 
   return (
-    <section className="absolute inset-0 flex flex-col p-[var(--deck-margin)] pb-[calc(var(--deck-margin)+48px)] max-md:overflow-y-auto max-md:pb-[calc(var(--deck-margin)+72px)]">
+    <section ref={sectionRef} className="absolute inset-0 flex flex-col p-[var(--deck-margin)] pb-[calc(var(--deck-margin)+48px)] max-md:overflow-y-auto max-md:pb-[calc(var(--deck-margin)+72px)]">
       <div className="flex items-end justify-between gap-[2.4cqw] max-md:flex-col max-md:items-start max-md:gap-[12px]">
         <div>
           <p className="text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-secondary">{slide.trendLabel}</p>
@@ -37,9 +116,11 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
             01 — Ingeniería industrial para eventos
           </h2>
           <figure className="group relative mt-[0.8cqw] min-h-0 flex-1 overflow-hidden bg-background max-md:mt-[8px] max-md:h-[240px] max-md:flex-none">
-            {g[0] &&
-            <img src={g[0].src} alt={g[0].alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
-            }
+            <div className="pointer-events-none absolute inset-[-20px] will-change-transform" style={layerStyle(12)}>
+              {g[0] &&
+              <img src={g[0].src} alt={g[0].alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
+              }
+            </div>
             <figcaption className="absolute bottom-0 left-0 bg-foreground px-[8px] py-[4px] text-[12px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background">
               {g[0]?.caption}
             </figcaption>
@@ -52,9 +133,11 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
             02 — Branding
           </h2>
           <figure className="group relative mt-[0.8cqw] min-h-0 flex-1 overflow-hidden bg-background max-md:mt-[8px] max-md:h-[320px] max-md:flex-none">
-            {g[1] &&
-            <img src={g[1].src} alt={g[1].alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
-            }
+            <div className="pointer-events-none absolute inset-[-20px] will-change-transform" style={layerStyle(18)}>
+              {g[1] &&
+              <img src={g[1].src} alt={g[1].alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
+              }
+            </div>
             <figcaption className="absolute bottom-0 left-0 bg-foreground px-[8px] py-[4px] text-[12px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background">
               {g[1]?.caption}
             </figcaption>
@@ -72,7 +155,9 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
               key={img.src}
               title={img.caption}
               className={`group relative min-h-0 overflow-hidden bg-background ${index === 0 ? "row-span-2" : ""}`}>
-                <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
+                <div className="pointer-events-none absolute inset-[-18px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[index] ?? 10)}>
+                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
+                </div>
                 <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-foreground px-[6px] py-[3px] text-[11px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
                   {img.caption}
                 </figcaption>
