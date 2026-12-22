@@ -134,7 +134,7 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
               <img src={g[0].src} alt={g[0].alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
               }
             </div>
-            <figcaption className="absolute bottom-0 left-0 bg-foreground px-[8px] py-[4px] text-[12px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background">
+            <figcaption className="absolute bottom-0 left-0 z-10 border-t-[3px] border-secondary bg-foreground px-[10px] py-[6px] text-[13px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background">
               {g[0]?.caption}
             </figcaption>
           </figure>
@@ -151,7 +151,7 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
               <img src={g[1].src} alt={g[1].alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
               }
             </div>
-            <figcaption className="absolute bottom-0 left-0 bg-foreground px-[8px] py-[4px] text-[12px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background">
+            <figcaption className="absolute bottom-0 left-0 z-10 border-t-[3px] border-secondary bg-foreground px-[10px] py-[6px] text-[13px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background">
               {g[1]?.caption}
             </figcaption>
           </figure>
@@ -171,7 +171,7 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
                 <div className="pointer-events-none absolute inset-[-18px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[index] ?? 10)}>
                   <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
                 </div>
-                <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-foreground px-[6px] py-[3px] text-[11px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
+                <figcaption className="absolute inset-x-0 bottom-0 z-10 translate-y-full border-t-[3px] border-secondary bg-foreground px-[8px] py-[5px] text-[12px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
                   {img.caption}
                 </figcaption>
               </figure>
@@ -193,7 +193,7 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
                 <div className="pointer-events-none absolute inset-[-18px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[(index + 2) % MOSAIC_DEPTH.length])}>
                   <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover object-top transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
                 </div>
-                <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-foreground px-[6px] py-[3px] text-[11px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
+                <figcaption className="absolute inset-x-0 bottom-0 z-10 translate-y-full border-t-[3px] border-secondary bg-foreground px-[8px] py-[5px] text-[12px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
                   {img.caption}
                 </figcaption>
               </figure>
@@ -215,7 +215,7 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
                 <div className="pointer-events-none absolute inset-[-18px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[(index + 4) % MOSAIC_DEPTH.length])}>
                   <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover object-top transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
                 </div>
-                <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-foreground px-[6px] py-[3px] text-[11px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
+                <figcaption className="absolute inset-x-0 bottom-0 z-10 translate-y-full border-t-[3px] border-secondary bg-foreground px-[8px] py-[5px] text-[12px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
                   {img.caption}
                 </figcaption>
               </figure>
