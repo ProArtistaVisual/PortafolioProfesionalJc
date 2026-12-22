@@ -44,7 +44,7 @@ export default function TematicaSocialSlide({ slide }: {slide: Slide;}) {
           <li className="deck-display uppercase ml-[3cqw] self-start bg-background px-[0.8cqw] pt-[0.6cqw] pb-[0.3cqw] will-change-transform text-foreground" style={{ ...layerStyle(6), fontSize: "max(5.2cqw, 34px)" }}>
             Injusticia
           </li>
-          <li className="deck-display uppercase ml-[14cqw] self-start bg-background px-[0.8cqw] pt-[0.6cqw] pb-[0.3cqw] will-change-transform text-primary max-md:ml-[30%]" style={{ ...layerStyle(-15), fontSize: "max(9cqw, 56px)" }}>
+          <li className="deck-display uppercase ml-[14cqw] self-start bg-primary px-[0.8cqw] pt-[0.6cqw] pb-[0.3cqw] will-change-transform text-foreground max-md:ml-[30%]" style={{ ...layerStyle(-15), fontSize: "max(9cqw, 56px)" }}>
             Paz
           </li>
           <li className="deck-display uppercase self-start bg-background px-[0.8cqw] pt-[0.6cqw] pb-[0.3cqw] will-change-transform text-foreground" style={{ ...layerStyle(9), fontSize: "max(4.6cqw, 30px)" }}>
