@@ -154,7 +154,7 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
                 }
               </div>
             </div>
-            <figcaption className="relative z-10 border-t-[3px] border-secondary bg-foreground px-[10px] py-[6px] text-[13px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background">
+            <figcaption className="relative z-10 border-t-[3px] border-primary bg-secondary px-[10px] py-[6px] text-[13px] font-black uppercase leading-[1.2] tracking-[0.04em] text-foreground">
               {g[1]?.caption}
             </figcaption>
           </figure>
@@ -166,7 +166,7 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
                 }
               </div>
             </div>
-            <figcaption className="relative z-10 border-t-[3px] border-secondary bg-foreground px-[10px] py-[6px] text-[13px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background">
+            <figcaption className="relative z-10 border-t-[3px] border-primary bg-secondary px-[10px] py-[6px] text-[13px] font-black uppercase leading-[1.2] tracking-[0.04em] text-foreground">
               {g[18]?.caption}
             </figcaption>
           </figure>
