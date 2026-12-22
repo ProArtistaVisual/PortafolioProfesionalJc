@@ -2,7 +2,7 @@ import { useEffect, useRef, type CSSProperties, type SyntheticEvent } from "reac
 import type { Slide } from "../../data/slides";
 
 /** Per-photo depth in px for the mosaic (varied so layers separate). */
-const MOSAIC_DEPTH = [16, 10, 14, 8, 12, 9, 13];
+const MOSAIC_DEPTH = [4, 3, 4, 2, 3, 2, 4];
 
 /** Per-tile layout hooks for the fashion and character mosaics (3 cols × 2 rows each). */
 const FASHION_TILE = ["row-span-2", "", "", "", ""];
@@ -122,16 +122,16 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
         </div>
       </div>
 
-      <div className="mt-[1.6cqw] grid min-h-0 flex-1 grid-cols-12 grid-rows-2 gap-x-[1.4cqw] gap-y-[1.2cqw] max-md:mt-[20px] max-md:flex max-md:flex-none max-md:flex-col max-md:gap-y-[24px]">
+      <div className="mt-[1.6cqw] grid min-h-0 flex-1 grid-cols-12 grid-rows-2 gap-x-[1.2cqw] gap-y-[1.2cqw] max-md:mt-[20px] max-md:flex max-md:flex-none max-md:flex-col max-md:gap-y-[24px]">
         {/* 01 — Events */}
         <div className="col-span-4 flex min-h-0 flex-col">
           <h2 className="border-t-[3px] border-secondary pt-[8px] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">
             01 — Ingeniería industrial para eventos
           </h2>
-          <figure className="group relative mt-[0.8cqw] min-h-0 flex-1 overflow-hidden bg-foreground max-md:mt-[8px] max-md:h-[240px] max-md:flex-none">
-            <div className="pointer-events-none absolute inset-[6px] will-change-transform" style={layerStyle(12)}>
+          <figure className="group relative mt-[0.6cqw] min-h-0 flex-1 overflow-hidden bg-foreground max-md:mt-[8px] max-md:h-[240px] max-md:flex-none">
+            <div className="pointer-events-none absolute inset-[-4px] will-change-transform" style={layerStyle(4)}>
               {g[0] &&
-              <img src={g[0].src} alt={g[0].alt} onError={fallback} className="h-full w-full object-contain object-center transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
+              <img src={g[0].src} alt={g[0].alt} onError={fallback} className="h-full w-full object-cover object-[center_25%] transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
               }
             </div>
             <figcaption className="absolute bottom-0 left-0 z-10 border-t-[3px] border-secondary bg-foreground px-[10px] py-[6px] text-[13px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background">
@@ -145,12 +145,12 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
           <h2 className="border-t-[3px] border-secondary pt-[8px] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">
             02 — Branding
           </h2>
-          <div className="mt-[0.8cqw] grid min-h-0 flex-1 grid-cols-2 gap-[0.6cqw] max-md:mt-[8px] max-md:h-[320px] max-md:flex-none max-md:gap-[4px]">
+          <div className="mt-[0.6cqw] grid min-h-0 flex-1 grid-cols-2 gap-[0.4cqw] max-md:mt-[8px] max-md:h-[320px] max-md:flex-none max-md:gap-[4px]">
           <figure className="group flex min-h-0 flex-col overflow-hidden bg-foreground">
             <div className="relative min-h-0 flex-1 overflow-hidden">
-              <div className="pointer-events-none absolute inset-[8px] will-change-transform" style={layerStyle(6)}>
+              <div className="pointer-events-none absolute inset-[-4px] will-change-transform" style={layerStyle(3)}>
                 {g[1] &&
-                <img src={g[1].src} alt={g[1].alt} onError={fallback} className="h-full w-full object-contain object-center transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.02]" />
+                <img src={g[1].src} alt={g[1].alt} onError={fallback} className="h-full w-full object-cover object-[center_25%] transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.02]" />
                 }
               </div>
             </div>
@@ -160,9 +160,9 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
           </figure>
           <figure className="group flex min-h-0 flex-col overflow-hidden bg-foreground">
             <div className="relative min-h-0 flex-1 overflow-hidden">
-              <div className="pointer-events-none absolute inset-[8px] will-change-transform" style={layerStyle(6)}>
+              <div className="pointer-events-none absolute inset-[-4px] will-change-transform" style={layerStyle(3)}>
                 {g[18] &&
-                <img src={g[18].src} alt={g[18].alt} onError={fallback} className="h-full w-full object-contain object-center transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.02]" />
+                <img src={g[18].src} alt={g[18].alt} onError={fallback} className="h-full w-full object-cover object-[center_25%] transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.02]" />
                 }
               </div>
             </div>
@@ -178,14 +178,14 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
           <h2 className="border-t-[3px] border-secondary pt-[8px] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">
             03 — Fotografía
           </h2>
-          <div className="mt-[0.8cqw] grid min-h-0 flex-1 grid-cols-4 grid-rows-2 gap-[0.6cqw] max-md:mt-[8px] max-md:h-[360px] max-md:flex-none max-md:gap-[4px]">
+          <div className="mt-[0.6cqw] grid min-h-0 flex-1 grid-cols-4 grid-rows-2 gap-[0.4cqw] max-md:mt-[8px] max-md:h-[360px] max-md:flex-none max-md:gap-[4px]">
             {g.slice(2, 9).map((img, index) =>
             <figure
               key={img.src}
               title={img.caption}
               className={`group relative min-h-0 overflow-hidden bg-foreground ${index === 0 ? "row-span-2" : ""}`}>
-                <div className="pointer-events-none absolute inset-[6px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[index] ?? 10)}>
-                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-contain object-center transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
+                <div className="pointer-events-none absolute inset-[-4px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[index] ?? 10)}>
+                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover object-[center_25%] transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
                 </div>
                 <figcaption className="absolute inset-x-0 bottom-0 z-10 translate-y-full border-t-[3px] border-secondary bg-foreground px-[8px] py-[5px] text-[12px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
                   {img.caption}
@@ -200,14 +200,14 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
           <h2 className="border-t-[3px] border-secondary pt-[8px] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">
             04 — Fashion
           </h2>
-          <div className="mt-[0.8cqw] grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-[0.6cqw] max-md:mt-[8px] max-md:h-[360px] max-md:flex-none max-md:gap-[4px]">
+          <div className="mt-[0.6cqw] grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-[0.4cqw] max-md:mt-[8px] max-md:h-[360px] max-md:flex-none max-md:gap-[4px]">
             {g.slice(9, 14).map((img, index) =>
             <figure
               key={img.src}
               title={img.caption}
               className={`group relative min-h-0 overflow-hidden bg-foreground ${FASHION_TILE[index] ?? ""}`}>
-                <div className="pointer-events-none absolute inset-[6px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[(index + 2) % MOSAIC_DEPTH.length])}>
-                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-contain object-center transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
+                <div className="pointer-events-none absolute inset-[-4px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[(index + 2) % MOSAIC_DEPTH.length])}>
+                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover object-[center_25%] transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
                 </div>
                 <figcaption className="absolute inset-x-0 bottom-0 z-10 translate-y-full border-t-[3px] border-secondary bg-foreground px-[8px] py-[5px] text-[12px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
                   {img.caption}
@@ -222,14 +222,14 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
           <h2 className="border-t-[3px] border-primary pt-[8px] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">
             05 — Creación de personajes
           </h2>
-          <div className="mt-[0.8cqw] grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-[0.6cqw] max-md:mt-[8px] max-md:h-[360px] max-md:flex-none max-md:gap-[4px]">
+          <div className="mt-[0.6cqw] grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-[0.4cqw] max-md:mt-[8px] max-md:h-[360px] max-md:flex-none max-md:gap-[4px]">
             {g.slice(14, 18).map((img, index) =>
             <figure
               key={img.src}
               title={img.caption}
               className={`group relative min-h-0 overflow-hidden bg-foreground ${CHARACTER_TILE[index] ?? ""}`}>
-                <div className="pointer-events-none absolute inset-[6px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[(index + 4) % MOSAIC_DEPTH.length])}>
-                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-contain object-center transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
+                <div className="pointer-events-none absolute inset-[-4px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[(index + 4) % MOSAIC_DEPTH.length])}>
+                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover object-[center_25%] transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
                 </div>
                 <figcaption className="absolute inset-x-0 bottom-0 z-10 translate-y-full border-t-[3px] border-secondary bg-foreground px-[8px] py-[5px] text-[12px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
                   {img.caption}
