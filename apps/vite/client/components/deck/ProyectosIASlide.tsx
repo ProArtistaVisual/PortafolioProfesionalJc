@@ -146,23 +146,27 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
             02 — Branding
           </h2>
           <div className="mt-[0.8cqw] grid min-h-0 flex-1 grid-cols-2 gap-[0.6cqw] max-md:mt-[8px] max-md:h-[320px] max-md:flex-none max-md:gap-[4px]">
-          <figure className="group relative min-h-0 overflow-hidden bg-background">
-            <div className="pointer-events-none absolute inset-[-20px] will-change-transform" style={layerStyle(18)}>
-              {g[1] &&
-              <img src={g[1].src} alt={g[1].alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
-              }
+          <figure className="group flex min-h-0 flex-col overflow-hidden bg-foreground">
+            <div className="relative min-h-0 flex-1 overflow-hidden">
+              <div className="pointer-events-none absolute inset-[8px] will-change-transform" style={layerStyle(6)}>
+                {g[1] &&
+                <img src={g[1].src} alt={g[1].alt} onError={fallback} className="h-full w-full object-contain object-center transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.02]" />
+                }
+              </div>
             </div>
-            <figcaption className="absolute bottom-0 left-0 z-10 border-t-[3px] border-secondary bg-foreground px-[10px] py-[6px] text-[13px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background">
+            <figcaption className="relative z-10 border-t-[3px] border-secondary bg-foreground px-[10px] py-[6px] text-[13px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background">
               {g[1]?.caption}
             </figcaption>
           </figure>
-          <figure className="group relative min-h-0 overflow-hidden bg-background">
-            <div className="pointer-events-none absolute inset-[-20px] will-change-transform" style={layerStyle(14)}>
-              {g[18] &&
-              <img src={g[18].src} alt={g[18].alt} onError={fallback} className="h-full w-full object-cover object-[50%_60%] transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.03]" />
-              }
+          <figure className="group flex min-h-0 flex-col overflow-hidden bg-foreground">
+            <div className="relative min-h-0 flex-1 overflow-hidden">
+              <div className="pointer-events-none absolute inset-[8px] will-change-transform" style={layerStyle(6)}>
+                {g[18] &&
+                <img src={g[18].src} alt={g[18].alt} onError={fallback} className="h-full w-full object-contain object-center transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.02]" />
+                }
+              </div>
             </div>
-            <figcaption className="absolute bottom-0 left-0 z-10 border-t-[3px] border-secondary bg-foreground px-[10px] py-[6px] text-[13px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background">
+            <figcaption className="relative z-10 border-t-[3px] border-secondary bg-foreground px-[10px] py-[6px] text-[13px] font-bold uppercase leading-[1.2] tracking-[0.04em] text-background">
               {g[18]?.caption}
             </figcaption>
           </figure>
