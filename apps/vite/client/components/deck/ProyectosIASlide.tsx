@@ -4,6 +4,10 @@ import type { Slide } from "../../data/slides";
 /** Per-photo depth in px for the mosaic (varied so layers separate). */
 const MOSAIC_DEPTH = [16, 10, 14, 8, 12, 9, 13];
 
+/** Per-tile layout hooks for the fashion and character mosaics (3 cols × 2 rows each). */
+const FASHION_TILE = ["row-span-2", "", "", "", ""];
+const CHARACTER_TILE = ["row-span-2", "row-span-2", "", ""];
+
 /** Shared transform: reads --px / --py (−1…1) set on the section, scaled by each layer's --depth. */
 const layerStyle = (depth: number): CSSProperties =>
 ({
@@ -96,7 +100,7 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
       <div className="flex items-end justify-between gap-[2.4cqw] max-md:flex-col max-md:items-start max-md:gap-[12px]">
         <div>
           <p className="text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-secondary">{slide.trendLabel}</p>
-          <h1 className="deck-display mt-[1.4cqw] max-md:mt-[10px]" style={{ fontSize: "max(5.4cqw, 30px)" }}>
+          <h1 className="deck-display mt-[1cqw] max-md:mt-[10px]" style={{ fontSize: "max(4.4cqw, 30px)" }}>
             {slide.headline.map((line, i) =>
             <span key={i} className="deck-mask">
                 <span className="deck-rise whitespace-nowrap" style={{ "--delay": `${i * 70}ms` } as CSSProperties}>
@@ -106,10 +110,19 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
             )}
           </h1>
         </div>
-        <p className="max-w-[44ch] text-[20px] font-normal leading-[1.4] max-md:text-[16px]">{slide.body}</p>
+        <div className="flex max-w-[52ch] flex-col items-start gap-[10px]">
+          <ul className="flex flex-wrap gap-[6px]">
+            <li className="bg-secondary px-[10px] py-[4px] text-[13px] font-black uppercase leading-[1.1] tracking-[0.02em] text-foreground">Fashion</li>
+            <li className="bg-primary px-[10px] py-[4px] text-[13px] font-black uppercase leading-[1.1] tracking-[0.02em] text-foreground">Creación de personajes</li>
+            <li className="border border-background px-[10px] py-[4px] text-[13px] font-medium uppercase leading-[1.1] tracking-[0.02em]">Fotografía</li>
+            <li className="border border-background px-[10px] py-[4px] text-[13px] font-medium uppercase leading-[1.1] tracking-[0.02em]">Branding</li>
+            <li className="border border-background px-[10px] py-[4px] text-[13px] font-medium uppercase leading-[1.1] tracking-[0.02em]">Eventos</li>
+          </ul>
+          <p className="text-[18px] font-normal leading-[1.4] max-md:text-[16px]">{slide.body}</p>
+        </div>
       </div>
 
-      <div className="mt-[2.4cqw] grid min-h-0 flex-1 grid-cols-12 gap-x-[1.4cqw] max-md:mt-[20px] max-md:flex max-md:flex-none max-md:flex-col max-md:gap-y-[24px]">
+      <div className="mt-[1.6cqw] grid min-h-0 flex-1 grid-cols-12 grid-rows-2 gap-x-[1.4cqw] gap-y-[1.2cqw] max-md:mt-[20px] max-md:flex max-md:flex-none max-md:flex-col max-md:gap-y-[24px]">
         {/* 01 — Events */}
         <div className="col-span-5 flex min-h-0 flex-col">
           <h2 className="border-t-[3px] border-secondary pt-[8px] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">
@@ -150,13 +163,57 @@ export default function ProyectosIASlide({ slide }: {slide: Slide;}) {
             03 — Fotografía
           </h2>
           <div className="mt-[0.8cqw] grid min-h-0 flex-1 grid-cols-4 grid-rows-2 gap-[0.6cqw] max-md:mt-[8px] max-md:h-[360px] max-md:flex-none max-md:gap-[4px]">
-            {g.slice(2).map((img, index) =>
+            {g.slice(2, 9).map((img, index) =>
             <figure
               key={img.src}
               title={img.caption}
               className={`group relative min-h-0 overflow-hidden bg-background ${index === 0 ? "row-span-2" : ""}`}>
                 <div className="pointer-events-none absolute inset-[-18px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[index] ?? 10)}>
                   <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
+                </div>
+                <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-foreground px-[6px] py-[3px] text-[11px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
+                  {img.caption}
+                </figcaption>
+              </figure>
+            )}
+          </div>
+        </div>
+
+        {/* 04 — Fashion */}
+        <div className="col-span-7 flex min-h-0 flex-col">
+          <h2 className="border-t-[3px] border-secondary pt-[8px] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">
+            04 — Fashion
+          </h2>
+          <div className="mt-[0.8cqw] grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-[0.6cqw] max-md:mt-[8px] max-md:h-[360px] max-md:flex-none max-md:gap-[4px]">
+            {g.slice(9, 14).map((img, index) =>
+            <figure
+              key={img.src}
+              title={img.caption}
+              className={`group relative min-h-0 overflow-hidden bg-background ${FASHION_TILE[index] ?? ""}`}>
+                <div className="pointer-events-none absolute inset-[-18px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[(index + 2) % MOSAIC_DEPTH.length])}>
+                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover object-top transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
+                </div>
+                <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-foreground px-[6px] py-[3px] text-[11px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
+                  {img.caption}
+                </figcaption>
+              </figure>
+            )}
+          </div>
+        </div>
+
+        {/* 05 — Character creation */}
+        <div className="col-span-5 flex min-h-0 flex-col">
+          <h2 className="border-t-[3px] border-primary pt-[8px] text-[14px] font-medium uppercase leading-[1.2] tracking-[0.02em]">
+            05 — Creación de personajes
+          </h2>
+          <div className="mt-[0.8cqw] grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-[0.6cqw] max-md:mt-[8px] max-md:h-[360px] max-md:flex-none max-md:gap-[4px]">
+            {g.slice(14, 18).map((img, index) =>
+            <figure
+              key={img.src}
+              title={img.caption}
+              className={`group relative min-h-0 overflow-hidden bg-background ${CHARACTER_TILE[index] ?? ""}`}>
+                <div className="pointer-events-none absolute inset-[-18px] will-change-transform" style={layerStyle(MOSAIC_DEPTH[(index + 4) % MOSAIC_DEPTH.length])}>
+                  <img src={img.src} alt={img.alt} onError={fallback} className="h-full w-full object-cover object-top transition-transform duration-[400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]" />
                 </div>
                 <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-foreground px-[6px] py-[3px] text-[11px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-background transition-transform duration-[240ms] ease-[var(--ease-out)] group-hover:translate-y-0">
                   {img.caption}
